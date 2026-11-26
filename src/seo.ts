@@ -11,6 +11,29 @@ export const routes: Route[] = [
       'Estudio de diseño y desarrollo web en Alicante: webs a medida, rápidas y con reservas para restaurantes, barberías y comercios. Desde 690 € + IVA.',
   },
   {
+    path: '/trabajo/sal-de-roca',
+    title: 'Sal de Roca, concepto de web para una arrocería | Célere',
+    description: 'Concepto de Célere con un restaurante inventado: carta con alérgenos, arroz del día y reserva por WhatsApp.',
+    noindex: true,
+  },
+  {
+    path: '/trabajo/barberia-nueve',
+    title: 'Barbería Nueve, concepto de web para una barbería | Célere',
+    description: 'Concepto de Célere con una barbería inventada: servicios con precio, cita en tres pasos y tarjeta de fidelidad.',
+    noindex: true,
+  },
+  {
+    path: '/trabajo/lumbre',
+    title: 'Lumbre, concepto de web para una tienda de cerámica | Célere',
+    description: 'Concepto de Célere con una tienda inventada: catálogo con esmaltes, cesta, pedido por WhatsApp y talleres.',
+    noindex: true,
+  },
+  {
+    path: '/trabajo/munecos',
+    title: 'Los muñecos de Célere, un juego en la web | Célere',
+    description: 'Atrapa el código que tiran los avioncitos antes de que caiga sobre los muñecos. Un juego en canvas, sin librerías.',
+  },
+  {
     path: '/aviso-legal',
     title: 'Aviso legal | Célere',
     description: 'Datos del titular y condiciones de uso de la web de Célere Digital Studio.',

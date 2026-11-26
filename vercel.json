@@ -28,7 +28,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "accelerometer=(), gyroscope=(), camera=(), microphone=(), geolocation=(), payment=()"
+          "value": "accelerometer=(self), gyroscope=(self), magnetometer=(), camera=(), microphone=(), geolocation=(), payment=()"
         },
         {
           "key": "Content-Security-Policy",

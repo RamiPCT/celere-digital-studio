@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
@@ -6,6 +7,17 @@ import { Faq, Pricing, Process, Services, Studio } from './components/Sections'
 import { Contact } from './components/Contact'
 import { MobileBar } from './components/MobileBar'
 import { LegalPage, isLegalPath } from './pages/Legal'
+import { MunecosPage } from './pages/MunecosPage'
+import { SalDeRocaPage } from './pages/concepts/SalDeRocaPage'
+import { BarberiaNuevePage } from './pages/concepts/BarberiaNuevePage'
+import { LumbrePage } from './pages/concepts/LumbrePage'
+
+// Los conceptos son webs de negocios inventados: van sin la cabecera ni el pie de Célere.
+const CONCEPTS: Record<string, ComponentType> = {
+  '/trabajo/sal-de-roca': SalDeRocaPage,
+  '/trabajo/barberia-nueve': BarberiaNuevePage,
+  '/trabajo/lumbre': LumbrePage,
+}
 
 export function normalizePath(path: string): string {
   const clean = path.split(/[?#]/)[0].replace(/\/index\.html$/, '').replace(/\/+$/, '')
@@ -42,7 +54,16 @@ function NotFound() {
 
 export default function App({ path }: { path: string }) {
   const p = normalizePath(path)
-  const page = p === '/' ? <Home /> : isLegalPath(p) ? <LegalPage path={p} /> : <NotFound />
+  const Concept = CONCEPTS[p]
+  if (Concept) {
+    return (
+      <main id="contenido" tabIndex={-1} className="concept-page">
+        <Concept />
+      </main>
+    )
+  }
+  const page =
+    p === '/' ? <Home /> : p === '/trabajo/munecos' ? <MunecosPage /> : isLegalPath(p) ? <LegalPage path={p} /> : <NotFound />
   return (
     <>
       <Header />

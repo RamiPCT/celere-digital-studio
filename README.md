@@ -18,8 +18,10 @@ npm run preview   # sirve dist/ para probar el resultado final
 | `src/content/home.ts` | Textos, servicios, precios, pasos, preguntas frecuentes y equipo. Se edita aquí, no en los componentes. |
 | `src/content/projects.ts` | Portfolio. Cada proyecto lleva su tipo: `real`, `propio` o `concepto`. |
 | `src/content/legal.ts` | Datos del titular para el aviso legal y la privacidad. **Completar antes de publicar.** |
-| `src/components/` | Secciones de la página. `concepts/` contiene las demos interactivas (negocios ficticios). |
-| `src/styles/` | Sistema visual: `base.css` (tokens y tipografía), `layout.css`, `hero.css`, `work.css`, `sections.css`. |
+| `src/components/` | Secciones de la página. `concepts/` contiene las demos del móvil (negocios ficticios) y `game/` el juego de los muñecos. |
+| `src/pages/concepts/` | Webs completas de cada concepto: `/trabajo/sal-de-roca`, `/trabajo/barberia-nueve` y `/trabajo/lumbre`. Van sin la cabecera de Célere y con `noindex`. |
+| `src/pages/MunecosPage.tsx` | Página del juego, `/trabajo/munecos`. |
+| `src/styles/` | Sistema visual: `base.css` (tokens y tipografía), `layout.css`, `hero.css`, `work.css`, `sections.css`, `concepts.css` (identidad de cada concepto) y `game.css`. |
 | `src/entry-server.tsx` + `scripts/prerender.mjs` | Generan el HTML de cada ruta en el build (SEO y carga rápida). |
 | `src/seo.ts` | Títulos, descripciones, Open Graph y datos estructurados por página. |
 | `api/contact.js` | Función de Vercel que envía el formulario por email (Resend). |

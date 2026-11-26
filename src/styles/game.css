@@ -1,0 +1,232 @@
+/* =====================================================================
+   Los muñecos: el juego y su página.
+   ===================================================================== */
+.game {
+  display: grid;
+  gap: 0.85rem;
+  color: var(--corona);
+  font-family: var(--text);
+}
+
+.game__hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  font-size: var(--step--1);
+  color: var(--silver);
+}
+
+.game__hud strong {
+  margin-left: 0.35rem;
+  color: var(--paper);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.game__stage {
+  position: relative;
+  height: clamp(24rem, 64vh, 40rem);
+  overflow: hidden;
+  border: 1px solid var(--line-ink);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(255, 255, 255, 0.07), transparent 70%),
+    var(--ink);
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.game__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.game__canvas:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -4px;
+  border-radius: 18px;
+}
+
+.game__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.game__overlay p {
+  max-width: 34ch;
+}
+
+.game__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+.game__help {
+  color: var(--silver);
+  font-size: var(--step--1);
+}
+
+.game__pause {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-ink);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--corona);
+  font-size: 0.875rem;
+}
+
+.game__note {
+  color: var(--silver);
+  font-size: var(--step--1);
+}
+
+/* Dentro del móvil de la sección Trabajo */
+.game--compact {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2.9rem 0.6rem 0.6rem;
+  background: var(--ink);
+  gap: 0.5rem;
+}
+
+.game--compact .game__hud {
+  gap: 0.25rem 0.8rem;
+  padding-inline: 0.35rem;
+  font-size: 12px;
+}
+
+.game--compact .game__stage {
+  flex: 1;
+  height: auto;
+  border-radius: 1.6rem;
+}
+
+.game--compact .game__title {
+  font-size: 1.35rem;
+}
+
+.game--compact .game__overlay {
+  font-size: 0.9rem;
+}
+
+/* Página */
+.munecos-hero {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.munecos-hero__title {
+  margin-top: 1rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 1.4rem + 5.6vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+}
+
+.munecos-hero__lead {
+  max-width: 46ch;
+  margin-top: 1.5rem;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--silver);
+}
+
+.munecos-play {
+  padding-bottom: var(--section-y);
+  background: var(--ink);
+}
+
+.munecos-how {
+  border-top: 1px solid var(--line-ink);
+}
+
+.munecos-how__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.munecos-how .section-lead {
+  margin-top: 1.25rem;
+}
+
+.munecos-how__list {
+  display: grid;
+  gap: 2rem;
+}
+
+.munecos-how__list h3 {
+  font-weight: 500;
+  font-size: var(--step-1);
+  color: var(--paper);
+}
+
+.munecos-how__list p {
+  margin-top: 0.4rem;
+  color: var(--silver);
+}
+
+@media (min-width: 60rem) {
+  .munecos-how__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .munecos-how__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.munecos-why__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.munecos-why__text {
+  margin: 1.25rem 0 2rem;
+  color: var(--graphite);
+}
+
+@media (min-width: 60rem) {
+  .munecos-why__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.btn--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--dark:hover {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Enlaces de cada proyecto en la sección Trabajo */
+.work__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}

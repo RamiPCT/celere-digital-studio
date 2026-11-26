@@ -1,7 +1,7 @@
 // Portfolio. Regla: nunca mezclar tipos. Un "real" exige cliente real y su permiso por escrito.
 export type ProjectKind = 'real' | 'propio' | 'concepto'
 
-export type ProjectId = 'sal' | 'nueve' | 'lumbre' | 'sitio'
+export type ProjectId = 'sal' | 'nueve' | 'lumbre' | 'munecos' | 'sitio'
 
 export type Project = {
   id: ProjectId
@@ -10,6 +10,9 @@ export type Project = {
   kind: ProjectKind
   summary: string
   shows: string[]
+  /** Página completa del proyecto, si la tiene. */
+  href?: string
+  hrefLabel?: string
 }
 
 export const kindLabel: Record<ProjectKind, string> = {
@@ -27,6 +30,8 @@ export const projects: Project[] = [
     summary:
       'La carta se lee sin descargar un PDF y la reserva llega al restaurante como un WhatsApp ya escrito: día, hora y número de personas.',
     shows: ['Carta por secciones', 'Reserva por WhatsApp', 'Horarios siempre visibles'],
+    href: '/trabajo/sal-de-roca',
+    hrefLabel: 'Ver la web completa',
   },
   {
     id: 'nueve',
@@ -36,6 +41,8 @@ export const projects: Project[] = [
     summary:
       'El cliente elige servicio, barbero y hora en menos de un minuto. Las horas ocupadas no se pueden pulsar, así que no hay llamadas para confirmar.',
     shows: ['Cita en tres pasos', 'Precios y duración claros', 'Confirmación al momento'],
+    href: '/trabajo/barberia-nueve',
+    hrefLabel: 'Ver la web completa',
   },
   {
     id: 'lumbre',
@@ -45,6 +52,19 @@ export const projects: Project[] = [
     summary:
       'Un catálogo pequeño con cesta, recogida en tienda o envío local, y el pedido entra por WhatsApp. Sin pasarela de pago ni comisiones por venta.',
     shows: ['Catálogo con cesta', 'Recogida o envío en Alicante', 'Pedido por WhatsApp'],
+    href: '/trabajo/lumbre',
+    hrefLabel: 'Ver la web completa',
+  },
+  {
+    id: 'munecos',
+    name: 'Los muñecos',
+    sector: 'Juego en la web',
+    kind: 'propio',
+    summary:
+      'Nuestros muñecos caminan, los avioncitos les tiran código y tú tienes que atraparlo antes de que les caiga encima. Con el móvil, inclínalo y se mueven.',
+    shows: ['Dibujado en canvas, sin librerías', 'Giroscopio del móvil', 'Se pausa cuando no lo ves'],
+    href: '/trabajo/munecos',
+    hrefLabel: 'Jugar a pantalla completa',
   },
   {
     id: 'sitio',
@@ -55,4 +75,12 @@ export const projects: Project[] = [
       'La hemos diseñado y programado nosotros, con el mismo método que usamos con los clientes: HTML completo desde el servidor, tipografías propias y nada de cookies.',
     shows: ['Prerenderizada', 'Sin cookies ni terceros', 'Accesible con teclado'],
   },
+]
+
+/** Páginas completas de los proyectos, para enlazarlas entre sí. */
+export const conceptPages = [
+  { slug: 'sal-de-roca', name: 'Sal de Roca', href: '/trabajo/sal-de-roca' },
+  { slug: 'barberia-nueve', name: 'Barbería Nueve', href: '/trabajo/barberia-nueve' },
+  { slug: 'lumbre', name: 'Lumbre', href: '/trabajo/lumbre' },
+  { slug: 'munecos', name: 'Los muñecos', href: '/trabajo/munecos' },
 ]

@@ -4,12 +4,14 @@ import { SalDeRoca } from './concepts/SalDeRoca'
 import { BarberiaNueve } from './concepts/BarberiaNueve'
 import { Lumbre } from './concepts/Lumbre'
 import { EsteSitio } from './concepts/EsteSitio'
+import { MunecosGame } from './game/MunecosGame'
 import { track } from '../lib/track'
 
 const DEMOS: Record<ProjectId, ComponentType> = {
   sal: SalDeRoca,
   nueve: BarberiaNueve,
   lumbre: Lumbre,
+  munecos: () => <MunecosGame compact />,
   sitio: EsteSitio,
 }
 
@@ -103,9 +105,16 @@ export function Work() {
                   <li key={s}>{s}</li>
                 ))}
               </ul>
-              <a className="text-link" href="#contacto">
-                Quiero algo así para mi negocio
-              </a>
+              <div className="work__links">
+                {project.href && (
+                  <a className="btn btn--light" href={project.href} onClick={() => track('project_open', { project: project.id })}>
+                    {project.hrefLabel}
+                  </a>
+                )}
+                <a className="text-link" href="#contacto">
+                  Quiero algo así para mi negocio
+                </a>
+              </div>
             </div>
           </div>
         </div>
