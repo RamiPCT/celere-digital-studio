@@ -1,0 +1,1041 @@
+/* =====================================================================
+   Barbería Nueve: nogal, latón, porcelana y suelo de damero.
+   ===================================================================== */
+.nueve {
+  --nogal: #1e1611;
+  --nogal-2: #2c2119;
+  --nogal-3: #3a2c22;
+  --laton: #c9a35f;
+  --laton-claro: #ead39b;
+  --laton-oscuro: #8c6a33;
+  --brass: linear-gradient(135deg, #f3e1ad 0%, #c9a35f 38%, #8c6a33 55%, #e2c27f 78%, #b38a46 100%);
+  --brass-soft: linear-gradient(180deg, #ecd497 0%, #c9a35f 100%);
+  --porcelana: #f6f5f2;
+  --porcelana-2: #ebe7e0;
+  --cuero: #7a2424;
+  --tinta: #1e1611;
+  --muted: #5d5148;
+  --cond: 'Bahnschrift', 'DIN Condensed', 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', sans-serif;
+  background: var(--porcelana);
+  color: var(--tinta);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.nueve ::selection {
+  background: var(--laton);
+  color: var(--nogal);
+}
+
+:where(.nueve) a {
+  color: inherit;
+}
+
+.nueve-wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.nueve-h2 {
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 1.5rem + 3.2vw, 4.2rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* Cabecera */
+.nueve-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 0.8rem var(--gutter);
+  background: rgba(30, 22, 17, 0.94);
+  color: var(--porcelana);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201, 163, 95, 0.3);
+}
+
+.nueve-top__brand {
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 0.95rem + 1vw, 1.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nueve-top__brand span {
+  background: var(--brass);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nueve-top nav {
+  display: none;
+  margin-left: auto;
+}
+
+.nueve-top nav ul {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nueve-top nav a {
+  color: #d6ccc0;
+  text-decoration: none;
+}
+
+.nueve-top nav a:hover {
+  color: var(--porcelana);
+}
+
+.nueve-top__cta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border-radius: 4px;
+  background: var(--brass-soft);
+  color: var(--nogal) !important;
+  font-family: var(--cond);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 52rem) {
+  .nueve-top nav {
+    display: block;
+  }
+
+  .nueve-top__cta {
+    margin-left: 0;
+  }
+}
+
+/* Móviles estrechos (320 px): que la marca y el botón quepan en una línea. */
+@media (max-width: 23.5rem) {
+  .nueve-top {
+    gap: 0.75rem;
+  }
+
+  .nueve-top__cta {
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Portada */
+.nueve-hero {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(8rem, 14vw, 11rem);
+  background:
+    radial-gradient(ellipse 50% 60% at 22% 40%, rgba(201, 163, 95, 0.18), transparent 70%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #2a1e17 0%, #1e1611 100%);
+  color: var(--porcelana);
+}
+
+.nueve-hero__mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.nueve-hero__nine {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(12rem, 8rem + 22vw, 30rem);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  background: var(--brass);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+  user-select: none;
+}
+
+.nueve-pole {
+  display: grid;
+  justify-items: center;
+  width: clamp(2.1rem, 1.6rem + 1.4vw, 3rem);
+  margin-bottom: 0.6rem;
+}
+
+.nueve-pole__cap {
+  width: 120%;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: var(--brass);
+}
+
+.nueve-pole__glass {
+  position: relative;
+  width: 100%;
+  height: clamp(9rem, 7rem + 8vw, 15rem);
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow:
+    inset 6px 0 10px rgba(255, 255, 255, 0.35),
+    inset -8px 0 14px rgba(0, 0, 0, 0.35);
+}
+
+.nueve-pole__stripes {
+  position: absolute;
+  inset: -50% 0;
+  background: repeating-linear-gradient(
+    -38deg,
+    var(--cuero) 0 16px,
+    var(--porcelana) 16px 32px,
+    #d6b56f 32px 40px,
+    var(--porcelana) 40px 56px
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nueve-pole__stripes {
+    animation: nueve-pole 2.8s linear infinite;
+  }
+}
+
+@keyframes nueve-pole {
+  to {
+    transform: translateY(71.07px);
+  }
+}
+
+.nueve-hero__text {
+  position: relative;
+  z-index: 1;
+}
+
+.nueve-hero__since {
+  color: var(--laton-claro);
+  font-size: 0.95rem;
+}
+
+.nueve-hero h1 {
+  margin-top: 0.5rem;
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: clamp(3rem, 1.6rem + 5.5vw, 6.5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.nueve-hero__lead {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.45;
+  color: #e3dbd1;
+}
+
+.nueve-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.nueve-hero__hours {
+  margin-top: 1.5rem;
+  color: #b9ab9c;
+  font-size: 0.95rem;
+}
+
+.nueve-hero__floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -2px;
+  height: clamp(7rem, 12vw, 10rem);
+  background:
+    linear-gradient(180deg, #1e1611 0%, rgba(30, 22, 17, 0) 60%),
+    conic-gradient(#f6f5f2 25%, #141010 0 50%, #f6f5f2 0 75%, #141010 0) 0 0 / 80px 80px;
+  transform: perspective(420px) rotateX(58deg);
+  transform-origin: bottom;
+  opacity: 0.9;
+}
+
+@media (min-width: 56rem) {
+  .nueve-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    min-height: min(46rem, calc(100vh - 7rem));
+  }
+}
+
+/* Botones */
+.nueve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.nueve-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nueve-btn--brass {
+  background: var(--brass-soft);
+  color: var(--nogal) !important;
+}
+
+.nueve-btn--brass:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.nueve-btn--line {
+  border-color: rgba(246, 245, 242, 0.5);
+  color: var(--porcelana) !important;
+}
+
+.nueve-btn--line:hover {
+  border-color: var(--porcelana);
+}
+
+.nueve-btn--dark {
+  background: var(--nogal);
+  color: var(--porcelana) !important;
+}
+
+.nueve-btn--dark:hover {
+  background: var(--nogal-3);
+}
+
+/* Servicios */
+.nueve-services {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.nueve-services__head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.nueve-services__head p {
+  max-width: 38ch;
+  color: var(--muted);
+}
+
+@media (min-width: 56rem) {
+  .nueve-services__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    align-items: end;
+  }
+}
+
+.nueve-menu {
+  display: grid;
+  gap: 2rem 4rem;
+}
+
+.nueve-menu li {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(30, 22, 17, 0.14);
+}
+
+.nueve-menu__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.nueve-menu__name {
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.7rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.nueve-menu__dots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted rgba(140, 106, 51, 0.6);
+  transform: translateY(-0.3em);
+}
+
+.nueve-menu__price {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.6rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nueve-menu__text {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.nueve-menu__time {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: var(--porcelana-2);
+  color: var(--tinta);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (min-width: 56rem) {
+  .nueve-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Ficha de estilo */
+.nueve-style {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 50%, rgba(201, 163, 95, 0.14), transparent 70%),
+    var(--nogal-2);
+  color: var(--porcelana);
+}
+
+.nueve-style__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.nueve-style__lead {
+  max-width: 40ch;
+  margin-top: 1rem;
+  color: #e3dbd1;
+}
+
+.nueve-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.nueve-chips button {
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border: 1.5px solid rgba(246, 245, 242, 0.35);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--porcelana);
+}
+
+.nueve-chips button:hover {
+  border-color: var(--laton-claro);
+}
+
+.nueve-chips button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--brass-soft);
+  color: var(--nogal);
+  font-weight: 500;
+}
+
+.nueve-spec {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 6px;
+  background: var(--porcelana);
+  color: var(--tinta);
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.7);
+  border-top: 6px solid var(--laton);
+}
+
+.nueve-spec__kicker {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.nueve-spec h3 {
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nueve-spec__zones {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.nueve-spec__zones li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: center;
+}
+
+.nueve-spec__zone {
+  font-weight: 500;
+}
+
+.nueve-spec__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--porcelana-2);
+  overflow: hidden;
+}
+
+.nueve-spec__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brass-soft);
+  transition: width 0.45s var(--ease);
+}
+
+.nueve-spec__value {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.nueve-spec__note {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(30, 22, 17, 0.12);
+}
+
+.nueve-spec__meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nueve-spec .nueve-btn {
+  justify-self: start;
+}
+
+@media (min-width: 56rem) {
+  .nueve-style__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+}
+
+/* Cita */
+.nueve-book {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.nueve-book__grid {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.nueve-step legend {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.nueve-step legend span {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--brass-soft);
+  color: var(--nogal);
+  font-size: 1.1rem;
+}
+
+.nueve-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.nueve-options button {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 3.3rem;
+  padding: 0.65rem 0.95rem;
+  border: 1.5px solid rgba(30, 22, 17, 0.16);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--tinta);
+  text-align: left;
+  transition:
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+}
+
+.nueve-options button:hover {
+  border-color: var(--laton-oscuro);
+}
+
+.nueve-options button[aria-pressed='true'] {
+  background: var(--nogal);
+  border-color: var(--nogal);
+  color: var(--porcelana);
+}
+
+.nueve-options button[aria-pressed='true'] .nueve-options__meta {
+  color: var(--laton-claro);
+  opacity: 1;
+}
+
+.nueve-options span:first-child {
+  font-weight: 500;
+}
+
+.nueve-options__meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.nueve-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nueve-days button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1.5px solid rgba(30, 22, 17, 0.2);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--tinta);
+}
+
+.nueve-days button[aria-pressed='true'] {
+  background: var(--nogal);
+  border-color: var(--nogal);
+  color: var(--porcelana);
+}
+
+.nueve-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.nueve-slots button {
+  min-height: 2.75rem;
+  border: 1.5px solid rgba(30, 22, 17, 0.16);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.nueve-slots button:hover:not(:disabled) {
+  border-color: var(--laton-oscuro);
+}
+
+.nueve-slots button:disabled {
+  color: #9a8f86;
+  background: var(--porcelana-2);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.nueve-slots button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--brass-soft);
+  color: var(--nogal);
+  font-weight: 500;
+}
+
+.nueve-step__hint {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.nueve-summary {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1.6rem;
+  border-radius: 8px;
+  background: var(--nogal);
+  color: var(--porcelana);
+}
+
+.nueve-summary__kicker {
+  color: var(--laton-claro);
+  font-size: 0.9rem;
+}
+
+.nueve-summary__text {
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.nueve-summary__price {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  background: var(--brass);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  justify-self: start;
+}
+
+.nueve-summary label {
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.nueve-summary input:not([type='checkbox']) {
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  border: 1.5px solid rgba(246, 245, 242, 0.25);
+  border-radius: 6px;
+  background: var(--nogal-2);
+  color: var(--porcelana);
+}
+
+.nueve-summary input::placeholder {
+  color: #9a8f86;
+}
+
+.nueve-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 400 !important;
+}
+
+.nueve-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--laton);
+}
+
+.nueve-summary__hint {
+  color: #b9ab9c;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 64rem) {
+  .nueve-book__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .nueve-step--wide {
+    grid-column: 1 / 3;
+  }
+
+  .nueve-summary {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+.nueve-done {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  max-width: 42rem;
+  margin-top: 2rem;
+  padding: 2rem;
+  border-radius: 8px;
+  background: var(--nogal);
+  color: var(--porcelana);
+}
+
+.nueve-done__big {
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  text-transform: uppercase;
+  background: var(--brass);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nueve-done__note {
+  color: #b9ab9c;
+  font-size: 0.9rem;
+}
+
+/* Equipo */
+.nueve-team {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: var(--nogal);
+  color: var(--porcelana);
+}
+
+.nueve-team__list {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.nueve-team__list li {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+}
+
+.nueve-coin {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--nogal);
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 3rem;
+  box-shadow:
+    inset 0 0 0 4px rgba(30, 22, 17, 0.25),
+    inset 0 0 0 7px rgba(255, 255, 255, 0.2),
+    0 16px 30px -14px rgba(0, 0, 0, 0.7);
+}
+
+.nueve-team__list h3 {
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.nueve-team__list p {
+  color: #d6ccc0;
+}
+
+.nueve-team__note {
+  margin-top: 2.5rem;
+  color: #b9ab9c;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 48rem) {
+  .nueve-team__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tarjeta de fidelidad */
+.nueve-card {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+}
+
+.nueve-card__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.nueve-card__grid > div:first-child p {
+  max-width: 40ch;
+  margin: 1rem 0 1.75rem;
+  color: var(--muted);
+}
+
+.nueve-loyalty {
+  justify-self: center;
+  display: grid;
+  gap: 1.25rem;
+  width: min(26rem, 100%);
+  aspect-ratio: 1.586;
+  padding: 1.4rem 1.6rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(201, 163, 95, 0.22), transparent 60%),
+    linear-gradient(135deg, #2c2119, #1e1611);
+  color: var(--porcelana);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 163, 95, 0.5),
+    0 40px 70px -36px rgba(30, 22, 17, 0.8);
+  transform: rotate(-2deg);
+}
+
+.nueve-loyalty__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--laton-claro);
+}
+
+.nueve-loyalty__stamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+  align-content: center;
+}
+
+.nueve-loyalty__stamps span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px dashed rgba(201, 163, 95, 0.55);
+  border-radius: 50%;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: rgba(246, 245, 242, 0.45);
+  transition: transform 0.25s var(--ease);
+}
+
+.nueve-loyalty__stamps span.is-on {
+  border: 0;
+  background: var(--brass-soft);
+  color: var(--nogal);
+  font-size: 1.4rem;
+  transform: rotate(-10deg);
+}
+
+.nueve-loyalty__status {
+  font-size: 0.95rem;
+  color: #e3dbd1;
+}
+
+@media (min-width: 56rem) {
+  .nueve-card__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Horario y consejos */
+.nueve-info {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: var(--porcelana-2);
+}
+
+.nueve-info__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.nueve-hours {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+}
+
+.nueve-hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(30, 22, 17, 0.16);
+}
+
+.nueve-hours dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.nueve-tips {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.nueve-tips li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.nueve-tips li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--laton-oscuro);
+  transform: rotate(45deg);
+}
+
+.nueve-info__where {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+@media (min-width: 56rem) {
+  .nueve-info__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nueve :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

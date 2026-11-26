@@ -1,0 +1,706 @@
+/* =====================================================================
+   Sal de Roca: cal, azul de azulejo y un punto de azafrán.
+   ===================================================================== */
+.sal {
+  --cal: #fbfaf7;
+  --arena: #f2ece0;
+  --azul: #1c3d8c;
+  --azul-noche: #0d1f4a;
+  --azul-hielo: #dfe6f5;
+  --oro: #e8a917;
+  --tinta: #13203d;
+  --muted: #4d5872;
+  --serif: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', Georgia, serif;
+  --tile-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.2'%3E%3Ccircle cx='0' cy='0' r='26'/%3E%3Ccircle cx='96' cy='0' r='26'/%3E%3Ccircle cx='0' cy='96' r='26'/%3E%3Ccircle cx='96' cy='96' r='26'/%3E%3Cpath d='M48 20 L55 41 L76 48 L55 55 L48 76 L41 55 L20 48 L41 41Z'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  --tile-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%231c3d8c'/%3E%3Cg fill='none' stroke='%23fbfaf7' stroke-width='1.6'%3E%3Cpath d='M0 11 A11 11 0 0 0 11 0 M33 0 A11 11 0 0 0 44 11 M44 33 A11 11 0 0 0 33 44 M11 44 A11 11 0 0 0 0 33'/%3E%3Cpath d='M22 9 L35 22 L22 35 L9 22Z'/%3E%3C/g%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%23e8a917'/%3E%3Cpath d='M0 0.5 H44 M0.5 0 V44' stroke='%23fbfaf7' stroke-opacity='0.35'/%3E%3C/svg%3E");
+  background: var(--cal);
+  color: var(--tinta);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.sal ::selection {
+  background: var(--azul);
+  color: var(--cal);
+}
+
+:where(.sal) a {
+  color: inherit;
+}
+
+.sal-wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Cabecera */
+.sal-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 0.8rem var(--gutter);
+  background: rgba(13, 31, 74, 0.92);
+  color: var(--cal);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sal-top__name {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.sal-top nav {
+  display: none;
+  margin-left: auto;
+}
+
+.sal-top nav ul {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.sal-top nav a {
+  color: #c9d4ee;
+  text-decoration: none;
+}
+
+.sal-top nav a:hover {
+  color: var(--cal);
+}
+
+.sal-top__book {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  background: var(--oro);
+  color: var(--tinta) !important;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 52rem) {
+  .sal-top nav {
+    display: block;
+  }
+
+  .sal-top__book {
+    margin-left: 0;
+  }
+}
+
+/* Portada */
+.sal-hero {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  overflow: hidden;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 55%, rgba(232, 169, 23, 0.22), transparent 70%),
+    var(--tile-dark),
+    linear-gradient(160deg, #0d1f4a 0%, #13306f 60%, #1c3d8c 100%);
+  background-size:
+    auto,
+    96px 96px,
+    auto;
+  color: var(--cal);
+}
+
+.sal-hero__title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(3.8rem, 1.6rem + 9.4vw, 10.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+}
+
+.sal-hero__lead {
+  max-width: 28ch;
+  margin-top: 1.75rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2.1rem);
+  line-height: 1.25;
+  color: #f4ecd8;
+}
+
+.sal-hero__hours {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  color: #c9d4ee;
+}
+
+.sal-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.sal-hero__pan {
+  justify-self: end;
+  width: min(34rem, 112vw);
+  margin-right: calc(var(--gutter) * -1 - 14vw);
+  margin-bottom: -22%;
+}
+
+.sal-pan {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.45));
+}
+
+.sal-pan__food {
+  transform-box: view-box;
+  transform-origin: 260px 260px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sal-pan__food {
+    animation: sal-turn 120s linear infinite;
+  }
+}
+
+@keyframes sal-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 60rem) {
+  .sal-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: min(48rem, calc(100vh - 7rem));
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .sal-hero__pan {
+    width: min(42rem, 50vw);
+    margin: 0 calc(var(--gutter) * -1 - 7vw) 0 0;
+  }
+}
+
+.sal-tiles {
+  height: 44px;
+  background: var(--tile-band) repeat-x;
+  background-size: 44px 44px;
+}
+
+/* Botones */
+.sal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.sal-btn--gold {
+  background: var(--oro);
+  color: var(--tinta) !important;
+}
+
+.sal-btn--gold:hover {
+  background: #f5bd34;
+}
+
+.sal-btn--line {
+  border-color: rgba(251, 250, 247, 0.55);
+  color: var(--cal) !important;
+}
+
+.sal-btn--line:hover {
+  border-color: var(--cal);
+  background: rgba(251, 250, 247, 0.08);
+}
+
+.sal-btn--blue {
+  background: var(--azul);
+  color: var(--cal) !important;
+}
+
+.sal-btn--blue:hover {
+  background: var(--azul-noche);
+}
+
+.sal-h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 1.5rem + 3.2vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sal-h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--azul);
+}
+
+/* Carta */
+.sal-carta {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.sal-carta__head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.sal-filters,
+.sal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sal-filters button,
+.sal-chips button {
+  min-height: 2.6rem;
+  padding: 0 1.05rem;
+  border: 1.5px solid rgba(28, 61, 140, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.sal-filters button:hover,
+.sal-chips button:hover {
+  border-color: var(--azul);
+}
+
+.sal-filters button[aria-pressed='true'],
+.sal-chips button[aria-pressed='true'] {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--cal);
+}
+
+.sal-carta__count {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sal-carta__grid {
+  display: grid;
+  gap: 3.5rem 5rem;
+}
+
+@media (min-width: 56rem) {
+  .sal-carta__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sal-carta__section ul {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+}
+
+.sal-carta__note {
+  margin-top: 0.4rem;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sal-dish__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.sal-dish__name {
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+
+.sal-dish__dots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted rgba(28, 61, 140, 0.35);
+  transform: translateY(-0.3em);
+}
+
+.sal-dish__price {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--azul);
+}
+
+.sal-dish__desc {
+  margin-top: 0.15rem;
+  color: #2d3a58;
+}
+
+.sal-dish__tags {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.sal-carta__empty {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.sal-carta__legal {
+  margin-top: 3.5rem;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Arroz del día */
+.sal-semana {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: var(--arena);
+}
+
+.sal-semana__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.sal-semana__lead {
+  max-width: 30ch;
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+  line-height: 1.3;
+  color: var(--azul);
+}
+
+.sal-week {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sal-week li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  background: var(--cal);
+  border: 1px solid rgba(28, 61, 140, 0.12);
+}
+
+.sal-week__day {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.sal-week__rice {
+  text-align: right;
+  font-weight: 500;
+}
+
+.sal-week__today {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--oro);
+  color: var(--tinta);
+  font-family: var(--text);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.sal-week li.is-today {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--cal);
+}
+
+@media (min-width: 56rem) {
+  .sal-semana__grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Cómo hacemos el arroz */
+.sal-fuego {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background:
+    var(--tile-dark),
+    var(--azul-noche);
+  background-size: 96px 96px, auto;
+  color: var(--cal);
+}
+
+.sal-steps {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  counter-reset: paso;
+}
+
+.sal-steps li {
+  counter-increment: paso;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sal-steps li::before {
+  content: counter(paso);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--oro);
+}
+
+.sal-steps .sal-h3 {
+  color: var(--cal);
+}
+
+.sal-steps__time {
+  font-size: 0.9rem;
+  color: var(--oro);
+  font-weight: 500;
+}
+
+.sal-steps p {
+  color: #c9d4ee;
+}
+
+@media (min-width: 52rem) {
+  .sal-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* Reservar */
+.sal-book {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.sal-book__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.sal-book__intro p {
+  max-width: 40ch;
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+}
+
+.sal-book__intro .sal-book__small {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.sal-ticket {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(28, 61, 140, 0.18);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 40px 80px -40px rgba(13, 31, 74, 0.45);
+}
+
+.sal-ticket__head {
+  margin: 0 calc(clamp(1.25rem, 3vw, 2rem) * -1);
+  padding: 1.1rem clamp(1.25rem, 3vw, 2rem);
+  background:
+    linear-gradient(90deg, rgba(13, 31, 74, 0.94), rgba(28, 61, 140, 0.8)),
+    var(--tile-band);
+  background-size: auto, 44px 44px;
+  color: var(--cal);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.sal-ticket legend,
+.sal-ticket__row label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+.sal-ticket__hint {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sal-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1.5px solid rgba(28, 61, 140, 0.35);
+  border-radius: 999px;
+}
+
+.sal-stepper button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--azul);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.sal-stepper output {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sal-ticket select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  border: 1.5px solid rgba(28, 61, 140, 0.3);
+  border-radius: 12px;
+  background: var(--cal);
+  color: var(--tinta);
+}
+
+.sal-ticket select:disabled {
+  opacity: 0.55;
+}
+
+.sal-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sal-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--azul);
+}
+
+.sal-ticket__summary {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed rgba(28, 61, 140, 0.25);
+}
+
+.sal-ticket__summary p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--azul);
+}
+
+@media (min-width: 60rem) {
+  .sal-book__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+/* Dónde */
+.sal-donde {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: var(--arena);
+}
+
+.sal-donde__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.sal-donde p {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+}
+
+.sal-hours {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+}
+
+.sal-hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(28, 61, 140, 0.16);
+}
+
+.sal-hours dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sal-map {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -36px rgba(13, 31, 74, 0.5);
+}
+
+@media (min-width: 56rem) {
+  .sal-donde__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+}
+
+.sal :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

@@ -18,7 +18,7 @@ const start = point(START_DEG)
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
-  const dotRef = useRef<SVGCircleElement>(null)
+  const dotRef = useRef<SVGGElement>(null)
 
   // El destello sigue al puntero alrededor de la órbita (solo con ratón y sin movimiento reducido).
   useEffect(() => {
@@ -34,8 +34,7 @@ export function Hero() {
     let frame = 0
     const place = (deg: number) => {
       const p = point(deg)
-      dot.setAttribute('cx', p.x.toFixed(1))
-      dot.setAttribute('cy', p.y.toFixed(1))
+      dot.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`)
     }
     const step = () => {
       const diff = ((target - current + 540) % 360) - 180
@@ -84,8 +83,35 @@ export function Hero() {
       </div>
       <div className="hero__orbit">
         <svg viewBox="0 0 1000 1000" focusable="false" aria-hidden="true">
+          <defs>
+            {/* Cromado del logo: franjas de luz y sombra sobre metal. */}
+            <linearGradient id="hero-chrome" x1="80" y1="80" x2="920" y2="920" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.22" stopColor="#8d939a" />
+              <stop offset="0.38" stopColor="#f4f6f8" />
+              <stop offset="0.55" stopColor="#5f656c" />
+              <stop offset="0.72" stopColor="#dfe3e7" />
+              <stop offset="1" stopColor="#7b8188" />
+            </linearGradient>
+            <radialGradient id="hero-glow">
+              <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+              <stop offset="0.35" stopColor="#dfe8ff" stopOpacity="0.18" />
+              <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="hero-streak" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.85" />
+              <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           <path className="hero__ring" d={RING} pathLength={1} />
-          <circle ref={dotRef} className="hero__diamond" cx={start.x.toFixed(1)} cy={start.y.toFixed(1)} r={7} />
+          <g ref={dotRef} transform={`translate(${start.x.toFixed(1)} ${start.y.toFixed(1)})`}>
+            <g className="hero__flare">
+              <circle r="120" fill="url(#hero-glow)" />
+              <rect x="-260" y="-1.5" width="520" height="3" rx="1.5" fill="url(#hero-streak)" />
+            </g>
+            <circle className="hero__diamond" r={7} />
+          </g>
         </svg>
         <p className="hero__entry">
           <span className="hero__word" lang="es">

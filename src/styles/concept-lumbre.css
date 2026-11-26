@@ -1,0 +1,716 @@
+/* =====================================================================
+   Lumbre: celadón, cobalto y el color de los esmaltes.
+   ===================================================================== */
+.lumbre {
+  --celadon-50: #eef3ef;
+  --celadon-100: #dfe9e2;
+  --celadon: #9bb7a6;
+  --cobalto: #24418f;
+  --cobalto-noche: #172b61;
+  --tinta: #172238;
+  --muted: #4b586c;
+  --miel: #c58b2a;
+  --white: #ffffff;
+  --serif: 'Bodoni 72', 'Bodoni MT', Didot, 'Noto Serif Display', 'Playfair Display', Georgia, serif;
+  background: var(--celadon-50);
+  color: var(--tinta);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.lumbre ::selection {
+  background: var(--cobalto);
+  color: var(--white);
+}
+
+:where(.lumbre) a {
+  color: inherit;
+}
+
+.lum-wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lum-h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* Cabecera */
+.lum-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 0.85rem var(--gutter);
+  background: rgba(238, 243, 239, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(23, 34, 56, 0.1);
+}
+
+.lum-top__brand {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--cobalto);
+  text-decoration: none;
+}
+
+.lum-top nav {
+  display: none;
+  margin-left: auto;
+}
+
+.lum-top nav ul {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.lum-top nav a,
+.lum-top__bag {
+  text-decoration: none;
+}
+
+.lum-top nav a:hover {
+  color: var(--cobalto);
+}
+
+.lum-top__bag {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--white) !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (min-width: 52rem) {
+  .lum-top nav {
+    display: block;
+  }
+
+  .lum-top__bag {
+    margin-left: 0;
+  }
+}
+
+/* Portada */
+.lum-hero {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+}
+
+.lum-hero h1 {
+  max-width: 13ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 1.4rem + 5.4vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.lum-hero__lead {
+  max-width: 38ch;
+  margin: 1.75rem 0 2.25rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.lum-hero__piece {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.lum-hero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(32rem, 100%);
+  justify-self: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 30%, #ffffff 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at 50% 50%, var(--celadon-100) 0%, #c9d9cf 100%);
+  box-shadow: inset 0 -30px 60px -30px rgba(23, 34, 56, 0.25);
+}
+
+.lum-hero__vase {
+  width: 84%;
+  height: auto;
+}
+
+.lum-glaze {
+  transition:
+    fill 0.45s var(--ease),
+    stroke 0.45s var(--ease);
+}
+
+.lum-hero__shine {
+  transform-box: view-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lum-hero__shine {
+    animation: lum-turn 4.8s linear infinite;
+  }
+}
+
+@keyframes lum-turn {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(84px);
+  }
+}
+
+.lum-hero__piece figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  color: var(--muted);
+}
+
+.lum-swatches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lum-swatches button {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(23, 34, 56, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+
+.lum-swatches button:hover {
+  transform: scale(1.08);
+}
+
+.lum-swatches button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--tinta);
+}
+
+@media (min-width: 60rem) {
+  .lum-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: min(46rem, calc(100vh - 7rem));
+  }
+}
+
+/* Botones */
+.lum-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+
+.lum-btn--clay {
+  background: var(--cobalto);
+  color: var(--white) !important;
+}
+
+.lum-btn--clay:hover:not(:disabled) {
+  background: var(--cobalto-noche);
+}
+
+.lum-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Piezas */
+.lum-shop {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background: var(--white);
+}
+
+.lum-shop__head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 56rem) {
+  .lum-shop__head {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+
+.lum-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lum-tabs button {
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid rgba(23, 34, 56, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+.lum-tabs button:hover {
+  border-color: var(--cobalto);
+}
+
+.lum-tabs button[aria-pressed='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--white);
+}
+
+.lum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+  gap: 2.5rem 1rem;
+}
+
+@media (min-width: 48rem) {
+  .lum-grid {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 3rem 1.75rem;
+  }
+}
+
+.lum-card {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.lum-card__img {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 35%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
+    var(--celadon-50);
+}
+
+.lum-card__img svg {
+  width: 78%;
+  height: auto;
+}
+
+.lum-card__body {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.lum-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+  line-height: 1.1;
+}
+
+.lum-card__meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.lum-card__glaze {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.lum-card .lum-swatches {
+  margin-top: 0.35rem;
+}
+
+.lum-card .lum-swatches button {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.lum-card__add {
+  justify-self: start;
+  min-height: 2.7rem;
+  margin-top: 0.6rem;
+  padding: 0 1.2rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.lum-card__add:hover {
+  background: var(--tinta);
+  color: var(--white);
+}
+
+/* Cesta */
+.lum-cart {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background: var(--celadon-100);
+}
+
+.lum-cart__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.lum-cart__grid > div:first-child p {
+  max-width: 42ch;
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.lum-cart__box {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 30px 60px -40px rgba(23, 34, 56, 0.4);
+}
+
+.lum-cart__empty {
+  color: var(--muted);
+}
+
+.lum-lines {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lum-lines li {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(23, 34, 56, 0.1);
+}
+
+.lum-lines__img {
+  width: 3.75rem;
+  height: auto;
+}
+
+.lum-lines__name {
+  font-weight: 500;
+}
+
+.lum-lines__meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lum-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1.5px solid rgba(23, 34, 56, 0.25);
+  border-radius: 999px;
+}
+
+.lum-stepper button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.lum-stepper output {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.lum-cart__total {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+}
+
+@media (min-width: 60rem) {
+  .lum-cart__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+/* Talleres */
+.lum-workshop {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    linear-gradient(160deg, var(--cobalto) 0%, var(--cobalto-noche) 100%);
+  color: var(--white);
+}
+
+.lum-workshop__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.lum-workshop__grid > div:first-child p {
+  max-width: 42ch;
+  margin-top: 1.25rem;
+  color: #cfdaf3;
+}
+
+.lum-workshop p.lum-workshop__price {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.lum-workshop__box {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.lum-workshop legend {
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.lum-sessions {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.lum-sessions button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1rem;
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  text-align: left;
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+.lum-sessions button:hover {
+  border-color: var(--white);
+}
+
+.lum-sessions button[aria-pressed='true'] {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--tinta);
+}
+
+.lum-sessions__when {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  grid-column: 1 / -1;
+}
+
+.lum-sessions__left {
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.lum-workshop__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lum-workshop .lum-stepper {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.lum-workshop .lum-btn--clay {
+  background: var(--white);
+  color: var(--tinta) !important;
+}
+
+.lum-workshop .lum-btn--clay:hover {
+  background: var(--celadon-100);
+}
+
+@media (min-width: 60rem) {
+  .lum-workshop__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Del barro al horno */
+.lum-process {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.lum-steps {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+  counter-reset: lum;
+}
+
+.lum-steps li {
+  counter-increment: lum;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.lum-steps li::before {
+  content: counter(lum, upper-roman);
+  font-family: var(--serif);
+  font-size: 2.7rem;
+  line-height: 1;
+  color: var(--cobalto);
+}
+
+.lum-steps h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+.lum-steps p {
+  color: var(--muted);
+}
+
+@media (min-width: 52rem) {
+  .lum-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lum-kiln {
+  margin-top: 4rem;
+}
+
+.lum-kiln__bar {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2a3550 0%, #6b3b2a 35%, #c4532a 60%, #f08a3c 80%, #ffd27a 94%, #fff4d6 100%);
+}
+
+.lum-kiln__mark {
+  position: absolute;
+  top: 1.6rem;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.lum-kiln__mark::before {
+  content: '';
+  position: absolute;
+  top: calc(-1.6rem - 6px);
+  width: 4px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--tinta);
+}
+
+.lum-kiln__mark strong {
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.lum-kiln__mark--end {
+  transform: translateX(-85%);
+  justify-items: end;
+}
+
+.lum-kiln__scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.lum-care {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(23, 34, 56, 0.14);
+}
+
+.lum-care p {
+  max-width: 60ch;
+}
+
+@media (min-width: 52rem) {
+  .lum-care {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+.lumbre :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* En móvil la rejilla va a dos columnas: botón a lo ancho de la tarjeta y en una sola línea. */
+@media (max-width: 47.99rem) {
+  .lum-card__add {
+    justify-self: stretch;
+    padding: 0 0.6rem;
+    font-size: 0.875rem;
+  }
+}

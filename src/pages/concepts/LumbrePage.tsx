@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { ConceptBar, ConceptFooter, PageSheet, euro } from './ConceptFrame'
+import { Piece, type Shape } from './lumbre-art'
 
 // Concepto: taller de cerámica inventado. Piezas, precios y talleres son de ejemplo.
 
-type Shape = 'cup' | 'mug' | 'plate' | 'flat' | 'bowl' | 'deep' | 'vase' | 'bud'
 type Kind = 'tazas' | 'platos' | 'cuencos' | 'jarrones'
 
 const GLAZES = [
-  { id: 'cobalto', name: 'Cobalto', color: '#2f4ba0' },
+  { id: 'cobalto', name: 'Cobalto', color: '#26438f' },
   { id: 'celadon', name: 'Celadón', color: '#8fb3a2' },
   { id: 'miel', name: 'Miel', color: '#c98e2b' },
   { id: 'ceniza', name: 'Ceniza', color: '#6b645e' },
@@ -41,91 +41,6 @@ const WORKSHOPS = [
   { id: 'mie', when: 'Miércoles por la tarde', hours: '18:00 a 21:00', left: 1 },
 ]
 const WORKSHOP_PRICE = 45
-
-function Piece({ shape, color, className }: { shape: Shape; color: string; className?: string }) {
-  const light = color === '#ecebe7'
-  const shade = light ? '#cfccc5' : 'rgba(0,0,0,0.18)'
-  return (
-    <svg className={className} viewBox="0 0 120 100" aria-hidden="true" focusable="false">
-      <ellipse cx="60" cy="90" rx="38" ry="5" fill="rgba(61,43,34,0.12)" />
-      {shape === 'cup' && (
-        <>
-          <path d="M34 30h44v32a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z" fill={color} />
-          <path d="M78 38h6a11 11 0 0 1 0 22h-6" fill="none" stroke={color} strokeWidth="6" />
-          <ellipse cx="56" cy="30" rx="22" ry="5" fill={shade} />
-        </>
-      )}
-      {shape === 'mug' && (
-        <>
-          <path d="M36 22h40v52a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill={color} />
-          <path d="M76 32h7a12 12 0 0 1 0 24h-7" fill="none" stroke={color} strokeWidth="7" />
-          <ellipse cx="56" cy="22" rx="20" ry="4.5" fill={shade} />
-        </>
-      )}
-      {shape === 'plate' && (
-        <>
-          <ellipse cx="60" cy="64" rx="50" ry="18" fill={color} />
-          <ellipse cx="60" cy="60" rx="32" ry="10" fill={shade} />
-        </>
-      )}
-      {shape === 'flat' && (
-        <>
-          <ellipse cx="60" cy="66" rx="54" ry="14" fill={color} />
-          <ellipse cx="60" cy="63" rx="40" ry="8" fill={shade} />
-        </>
-      )}
-      {shape === 'bowl' && (
-        <>
-          <path d="M24 44h72a36 34 0 0 1-72 0z" fill={color} />
-          <ellipse cx="60" cy="44" rx="36" ry="7" fill={shade} />
-        </>
-      )}
-      {shape === 'deep' && (
-        <>
-          <path d="M14 38h92c0 30-20 46-46 46S14 68 14 38z" fill={color} />
-          <ellipse cx="60" cy="38" rx="46" ry="8" fill={shade} />
-        </>
-      )}
-      {shape === 'vase' && (
-        <path d="M50 8h20v10c0 8 20 16 20 40 0 18-12 28-30 28S30 76 30 58c0-24 20-32 20-40z" fill={color} />
-      )}
-      {shape === 'bud' && (
-        <path d="M54 24h12v8c0 6 14 12 14 28 0 14-9 24-20 24S40 74 40 60c0-16 14-22 14-28z" fill={color} />
-      )}
-    </svg>
-  )
-}
-
-const VASE = 'M50 8h20v10c0 8 20 16 20 40 0 18-12 28-30 28S30 76 30 58c0-24 20-32 20-40z'
-
-/** El jarrón de la portada: un brillo lo recorre, como si girase en el torno. */
-function HeroVase({ color }: { color: string }) {
-  return (
-    <svg className="lum-hero__vase" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="lum-vase-clip">
-          <path d={VASE} />
-        </clipPath>
-        <linearGradient id="lum-shine" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.42" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="lum-shade" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#000000" stopOpacity="0.26" />
-          <stop offset="0.42" stopColor="#000000" stopOpacity="0" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0.34" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="60" cy="90" rx="34" ry="4.5" fill="rgba(61,43,34,0.16)" />
-      <path className="lum-hero__glaze" d={VASE} fill={color} />
-      <g clipPath="url(#lum-vase-clip)">
-        <rect x="30" y="0" width="60" height="100" fill="url(#lum-shade)" />
-        <rect className="lum-hero__shine" x="12" y="0" width="16" height="100" fill="url(#lum-shine)" />
-      </g>
-    </svg>
-  )
-}
 
 export function LumbrePage() {
   const [heroGlaze, setHeroGlaze] = useState<GlazeId>('cobalto')
@@ -203,7 +118,7 @@ export function LumbrePage() {
         </div>
         <figure className="lum-hero__piece">
           <div className="lum-hero__stage">
-            <HeroVase color={glazeOf(heroGlaze).color} />
+            <Piece shape="vase" color={glazeOf(heroGlaze).color} uid="lh" className="lum-hero__vase" shine />
           </div>
           <figcaption>
             <span>Prueba los esmaltes: {glazeOf(heroGlaze).name.toLowerCase()}</span>
@@ -243,7 +158,7 @@ export function LumbrePage() {
               return (
                 <li key={p.id} className="lum-card">
                   <div className="lum-card__img">
-                    <Piece shape={p.shape} color={g.color} />
+                    <Piece shape={p.shape} color={g.color} uid={`lc-${p.id}`} />
                   </div>
                   <div className="lum-card__body">
                     <h3>{p.name}</h3>
@@ -291,7 +206,7 @@ export function LumbrePage() {
                   const p = PRODUCTS.find((x) => x.id === l.id)!
                   return (
                     <li key={l.key}>
-                      <Piece shape={p.shape} color={glazeOf(l.glaze).color} className="lum-lines__img" />
+                      <Piece shape={p.shape} color={glazeOf(l.glaze).color} uid={`ll-${l.key}`} className="lum-lines__img" />
                       <div>
                         <p className="lum-lines__name">{p.name}</p>
                         <p className="lum-lines__meta">
@@ -408,6 +323,24 @@ export function LumbrePage() {
               <p>A 1.240 grados. El esmalte se funde y cada pieza toma su color definitivo.</p>
             </li>
           </ol>
+          <div
+            className="lum-kiln"
+            role="img"
+            aria-label="Temperatura del horno: la primera cocción llega a 950 grados y la del esmalte, a 1.240."
+          >
+            <div className="lum-kiln__bar">
+              <span className="lum-kiln__mark" style={{ left: '73%' }}>
+                <strong>950 °C</strong> Primera cocción
+              </span>
+              <span className="lum-kiln__mark lum-kiln__mark--end" style={{ left: '95.4%' }}>
+                <strong>1.240 °C</strong> Esmalte
+              </span>
+            </div>
+            <div className="lum-kiln__scale" aria-hidden="true">
+              <span>0 °C</span>
+              <span>1.300 °C</span>
+            </div>
+          </div>
           <div className="lum-care">
             <p>
               <strong>Cuidados.</strong> Todas las piezas van al lavavajillas y al microondas. Como son hechas a mano,

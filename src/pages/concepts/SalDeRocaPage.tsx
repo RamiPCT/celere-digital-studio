@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
-import { ConceptBar, ConceptFooter, PageSheet, euro, seeded } from './ConceptFrame'
+import { useEffect, useState } from 'react'
+import { ConceptBar, ConceptFooter, PageSheet, euro } from './ConceptFrame'
+import { Paellera, SalMap } from './sal-art'
 
 // Concepto: arrocería inventada. Ningún nombre, precio ni dirección corresponde a un negocio real.
 
@@ -96,65 +97,6 @@ const DINNER = ['20:30', '21:00', '21:30', '22:00']
 const hasDinner = (day: string) => day === 'Viernes' || day === 'Sábado'
 const RICES = CARTA.flatMap((s) => s.dishes).filter((d) => d.rice)
 
-/** La paellera vista desde arriba. Los granos salen de una semilla fija. */
-function Paellera() {
-  const grains = useMemo(() => {
-    const rnd = seeded(7)
-    return Array.from({ length: 240 }, () => {
-      const a = rnd() * Math.PI * 2
-      const r = Math.sqrt(rnd()) * 196
-      return { x: 250 + Math.cos(a) * r, y: 250 + Math.sin(a) * r, rot: rnd() * 180, tone: rnd() }
-    })
-  }, [])
-  const strips = [20, 75, 140, 205, 260, 320]
-  return (
-    <svg className="sal-pan" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="sal-rice-grad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#f2c14e" />
-          <stop offset="78%" stopColor="#e4a51e" />
-          <stop offset="94%" stopColor="#a8661a" />
-          <stop offset="100%" stopColor="#6e3d12" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="18" cy="250" rx="22" ry="12" fill="#1d2023" />
-      <ellipse cx="482" cy="250" rx="22" ry="12" fill="#1d2023" />
-      <circle cx="250" cy="250" r="232" fill="#1d2023" />
-      <circle cx="250" cy="250" r="216" fill="#2b2f33" />
-      <g className="sal-pan__food">
-        <circle cx="250" cy="250" r="206" fill="url(#sal-rice-grad)" />
-        {grains.map((g, i) => (
-          <ellipse
-            key={i}
-            cx={g.x.toFixed(1)}
-            cy={g.y.toFixed(1)}
-            rx="5.2"
-            ry="2.3"
-            transform={`rotate(${g.rot.toFixed(0)} ${g.x.toFixed(1)} ${g.y.toFixed(1)})`}
-            fill={g.tone > 0.82 ? '#a8661a' : g.tone > 0.5 ? '#f6d27a' : '#eab43a'}
-          />
-        ))}
-        {strips.map((deg) => (
-          <rect
-            key={deg}
-            x="236"
-            y="96"
-            width="20"
-            height="74"
-            rx="9"
-            fill="#9c2f1d"
-            transform={`rotate(${deg} 250 250)`}
-          />
-        ))}
-        <g transform="rotate(32 250 250)">
-          <path d="M250 330 a46 46 0 0 1 46 46 h-92 a46 46 0 0 1 46 -46z" fill="#e8e26a" transform="rotate(180 250 353)" />
-          <path d="M250 340 a32 32 0 0 1 32 32 h-64 a32 32 0 0 1 32 -32z" fill="#f4f1b0" transform="rotate(180 250 356)" />
-        </g>
-      </g>
-    </svg>
-  )
-}
-
 export function SalDeRocaPage() {
   const [filters, setFilters] = useState<FilterId[]>([])
   const [today, setToday] = useState<number | null>(null)
@@ -221,7 +163,7 @@ export function SalDeRocaPage() {
           <p className="sal-hero__lead">Arroces a la leña junto al puerto. Seco, meloso o caldoso, y siempre al punto.</p>
           <p className="sal-hero__hours">De martes a domingo, comidas de 13:30 a 16:00. Viernes y sábado, también cenas.</p>
           <div className="sal-hero__actions">
-            <a className="sal-btn sal-btn--iron" href="#reservar">
+            <a className="sal-btn sal-btn--gold" href="#reservar">
               Reservar mesa
             </a>
             <a className="sal-btn sal-btn--line" href="#carta">
@@ -233,6 +175,8 @@ export function SalDeRocaPage() {
           <Paellera />
         </div>
       </section>
+
+      <div className="sal-tiles" aria-hidden="true" />
 
       <section id="carta" className="sal-carta" aria-labelledby="sal-carta-title">
         <div className="sal-wrap">
@@ -306,7 +250,10 @@ export function SalDeRocaPage() {
           <ol className="sal-week">
             {WEEK_ORDER.map((i) => (
               <li key={i} className={today === i ? 'is-today' : undefined} aria-current={today === i ? 'date' : undefined}>
-                <span className="sal-week__day">{WEEK[i].day}</span>
+                <span className="sal-week__day">
+                  {WEEK[i].day}
+                  {today === i && <span className="sal-week__today">Hoy</span>}
+                </span>
                 <span className="sal-week__rice">{WEEK[i].rice || 'Cerrado'}</span>
               </li>
             ))}
@@ -358,6 +305,7 @@ export function SalDeRocaPage() {
           </div>
 
           <div className="sal-ticket">
+            <p className="sal-ticket__head">Reserva en Sal de Roca</p>
             <fieldset>
               <legend>Día</legend>
               <div className="sal-chips">
@@ -423,7 +371,7 @@ export function SalDeRocaPage() {
                 {people} {people === 1 ? 'persona' : 'personas'}, {day.toLowerCase()} a las {time}
                 {rice && riceOk ? `, con ${rice.toLowerCase()}` : ''}.
               </p>
-              <button type="button" className="sal-btn sal-btn--iron" onClick={() => setSheet(true)}>
+              <button type="button" className="sal-btn sal-btn--blue" onClick={() => setSheet(true)}>
                 Reservar por WhatsApp
               </button>
             </div>
@@ -453,24 +401,7 @@ export function SalDeRocaPage() {
               </div>
             </dl>
           </div>
-          <svg className="sal-map" viewBox="0 0 480 320" role="img" aria-label="Plano de ejemplo: el restaurante, junto al puerto">
-            <rect width="480" height="320" fill="#12475a" />
-            <path d="M0 150 C80 140 120 175 190 168 S320 120 360 150 S440 190 480 180 V320 H0Z" fill="#f4f6f2" />
-            <path d="M210 170 h70 v-46 h18 v62 h-88z" fill="#d7ddd6" />
-            <path d="M300 150 l60 -40 m-60 56 l70 -18" stroke="#d7ddd6" strokeWidth="8" strokeLinecap="round" />
-            <path d="M40 230 C140 222 260 238 440 226" stroke="#e4a51e" strokeWidth="4" strokeDasharray="2 10" strokeLinecap="round" fill="none" />
-            <circle cx="236" cy="200" r="13" fill="#9c2f1d" />
-            <circle cx="236" cy="200" r="5" fill="#ffffff" />
-            <text x="256" y="206" fill="#1d2023" fontSize="16" fontFamily="Georgia, serif">
-              Sal de Roca
-            </text>
-            <text x="30" y="80" fill="#ffffff" fontSize="14" fontFamily="Georgia, serif" opacity="0.8">
-              Mediterráneo
-            </text>
-            <text x="40" y="262" fill="#1d2023" fontSize="13" fontFamily="Georgia, serif" opacity="0.7">
-              Paseo junto al mar
-            </text>
-          </svg>
+          <SalMap />
         </div>
       </section>
 

@@ -1,19 +1,43 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 
-// Los muñecos de Célere: caminan por el suelo, los avioncitos les tiran código y hay que atraparlo.
+// Los muñecos de Célere, con dos modos:
+// - Salvar: los avioncitos tiran código y hay que atraparlo antes de que caiga sobre los muñecos.
+// - Cazar: tú pilotas el avión y sueltas el código; los muñecos intentan esquivarlo.
 // Todo se dibuja en un canvas 2D, sin librerías. Se pausa cuando no se ve.
 
 const SYMBOLS = ['</>', '{}', '=>', '01', '//', 'div', 'px', 'git', '&&', '[]', 'const', 'fn()', 'npm']
 const CODE_COLORS = ['#9ca3af', '#ffffff', '#ef4444', '#22c55e', '#38bdf8', '#fbbf24', '#a855f7']
 const WALKER_COLORS = ['#38bdf8', '#a855f7', '#34d399', '#fbbf24']
 
+export type GameMode = 'salvar' | 'cazar'
 type Phase = 'intro' | 'playing' | 'paused' | 'over'
-type Walker = { x: number; dir: 1 | -1; speed: number; leg: number; color: string; exploded: boolean; respawn: number; face: number }
+type Walker = {
+  x: number
+  dir: 1 | -1
+  speed: number
+  leg: number
+  color: string
+  exploded: boolean
+  respawn: number
+  face: number
+  panic: number
+}
 type Plane = { x: number; y: number; vx: number; cool: number; wob: number }
-type Code = { x: number; y: number; vx: number; vy: number; sym: string; color: string; rot: number; spin: number }
+type Code = {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  sym: string
+  color: string
+  rot: number
+  spin: number
+  react: number[]
+}
 type Shard = { x: number; y: number; vx: number; vy: number; life: number; size: number; color: string }
 type Pop = { x: number; y: number; life: number; text: string }
 type World = {
+  mode: GameMode
   w: number
   h: number
   s: number
@@ -23,14 +47,18 @@ type World = {
   codes: Code[]
   shards: Shard[]
   pops: Pop[]
+  player: { x: number; target: number; y: number; cool: number; wob: number }
   t: number
   spawn: number
   score: number
   hits: number
+  thrown: number
   tilt: number
-  keyTilt: number
+  keyMove: number
+  keyCool: number
 }
 
+const ROUND = { full: 45, compact: 30 }
 const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
@@ -45,12 +73,14 @@ function makeWalkers(w: number, count: number): Walker[] {
     exploded: false,
     respawn: 0,
     face: i % 2 === 0 ? 1 : -1,
+    panic: 0,
   }))
 }
 
-function makeWorld(w: number, h: number, compact: boolean): World {
+function makeWorld(w: number, h: number, compact: boolean, mode: GameMode): World {
   const s = compact ? 1.25 : clamp(w / 560, 1.4, 2.4)
   return {
+    mode,
     w,
     h,
     s,
@@ -60,12 +90,15 @@ function makeWorld(w: number, h: number, compact: boolean): World {
     codes: [],
     shards: [],
     pops: [],
+    player: { x: w / 2, target: w / 2, y: 26 * s, cool: 0, wob: 0 },
     t: 0,
     spawn: 0.6,
     score: 0,
     hits: 0,
+    thrown: 0,
     tilt: 0,
-    keyTilt: 0,
+    keyMove: 0,
+    keyCool: 0,
   }
 }
 
@@ -77,19 +110,67 @@ function burst(world: World, x: number, y: number, count: number, color: string,
   }
 }
 
+function newCode(world: World, x: number, y: number, vx: number, vy: number): Code {
+  const k = clamp(world.t / 45, 0, 1)
+  return {
+    x,
+    y,
+    vx,
+    vy,
+    sym: pick(SYMBOLS),
+    color: pick(CODE_COLORS),
+    rot: 0,
+    spin: (Math.random() - 0.5) * 2.4,
+    // Cuánto antes del impacto se da cuenta cada muñeco (solo cuenta en el modo cazar).
+    // Tiempo que tarda cada muñeco en darse cuenta. Al principio son lentos; al final, más listos, pero siempre se les puede pillar.
+    react: world.walkers.map(() => lerp(0.05, 0.1, k) + Math.random() * lerp(0.15, 0.25, k)),
+  }
+}
+
+/** En el modo cazar, el jugador suelta código desde su avión. */
+function drop(world: World) {
+  const p = world.player
+  if (p.cool > 0) return false
+  world.codes.push(newCode(world, p.x, p.y + 10 * world.s, (p.target - p.x) * 0.4, 210 * (world.s / 1.4)))
+  world.thrown += 1
+  p.cool = 0.42
+  return true
+}
+
 function step(world: World, dt: number, playing: boolean, round: number) {
   const { s } = world
-  const push = (world.tilt + world.keyTilt) * 95
-  for (const wk of world.walkers) {
+  const k = clamp(world.t / round, 0, 1)
+  const hunting = world.mode === 'cazar'
+  const push = hunting ? 0 : (world.tilt + world.keyMove) * 95
+  const gravity = 230 * (s / 1.4)
+
+  for (let i = 0; i < world.walkers.length; i++) {
+    const wk = world.walkers[i]
     if (wk.exploded) {
       wk.respawn -= dt
       if (wk.respawn <= 0) {
         wk.exploded = false
+        wk.panic = 0
         wk.x = wk.dir === 1 ? -30 : world.w + 30
       }
       continue
     }
-    const v = wk.speed * wk.dir + push
+    // En el modo cazar, cada muñeco mira qué código le va a caer y corre hacia el otro lado.
+    if (hunting && playing) {
+      for (const c of world.codes) {
+        const fall = world.ground - 34 * s - c.y
+        if (fall <= 0) continue
+        const time = (-c.vy + Math.sqrt(c.vy * c.vy + 2 * gravity * fall)) / gravity
+        const landing = c.x + c.vx * time
+        if (time < c.react[i] && Math.abs(landing - wk.x) < 30 * s) {
+          wk.dir = landing > wk.x ? -1 : 1
+          wk.panic = 0.5
+        }
+      }
+    }
+    wk.panic = Math.max(0, wk.panic - dt)
+    const run = wk.panic > 0 ? lerp(1.5, 1.9, k) : 1
+    const v = wk.speed * wk.dir * run + push
     wk.x += v * dt
     wk.leg += dt * 7 * Math.max(0.6, Math.abs(v) / 40)
     if (Math.abs(v) > 4) wk.face = v > 0 ? 1 : -1
@@ -97,59 +178,62 @@ function step(world: World, dt: number, playing: boolean, round: number) {
     else if (wk.x < -40) wk.x = world.w + 35
   }
 
+  world.keyCool = Math.max(0, world.keyCool - dt)
+
   if (playing) {
     world.t += dt
-    const k = clamp(world.t / round, 0, 1)
-    world.spawn -= dt
-    if (world.spawn <= 0 && world.planes.length < 3) {
-      const dir = Math.random() < 0.5 ? 1 : -1
-      world.planes.push({
-        x: dir === 1 ? -50 : world.w + 50,
-        y: 34 * s + Math.random() * world.h * 0.22,
-        vx: dir * (95 + Math.random() * 50 + k * 70) * (s / 1.4),
-        cool: 0.35,
-        wob: Math.random() * 6,
-      })
-      world.spawn = lerp(2.1, 0.9, k) + Math.random() * 0.6
-    }
-    for (let i = world.planes.length - 1; i >= 0; i--) {
-      const p = world.planes[i]
-      p.x += p.vx * dt
-      p.wob += dt * 2
-      p.y += Math.sin(p.wob) * 12 * dt
-      p.cool -= dt
-      if (p.cool <= 0 && p.x > 20 && p.x < world.w - 20) {
-        world.codes.push({
-          x: p.x,
-          y: p.y + 10 * s,
-          vx: (Math.random() - 0.5) * 30 + p.vx * 0.15,
-          vy: 30 + Math.random() * 40,
-          sym: pick(SYMBOLS),
-          color: pick(CODE_COLORS),
-          rot: 0,
-          spin: (Math.random() - 0.5) * 2.4,
+    if (hunting) {
+      const p = world.player
+      p.target = clamp(p.target + (world.keyMove + world.tilt) * 420 * dt, 20, world.w - 20)
+      p.x += (p.target - p.x) * Math.min(1, dt * 9)
+      p.wob += dt * 2.2
+      p.cool = Math.max(0, p.cool - dt)
+    } else {
+      world.spawn -= dt
+      if (world.spawn <= 0 && world.planes.length < 3) {
+        const dir = Math.random() < 0.5 ? 1 : -1
+        world.planes.push({
+          x: dir === 1 ? -50 : world.w + 50,
+          y: 16 * s + Math.random() * world.h * 0.1,
+          vx: dir * (95 + Math.random() * 50 + k * 70) * (s / 1.4),
+          cool: 0.35,
+          wob: Math.random() * 6,
         })
-        p.cool = lerp(1.15, 0.5, k) + Math.random() * 0.45
+        world.spawn = lerp(2.1, 0.9, k) + Math.random() * 0.6
       }
-      if (p.x < -80 || p.x > world.w + 80) world.planes.splice(i, 1)
+      for (let i = world.planes.length - 1; i >= 0; i--) {
+        const p = world.planes[i]
+        p.x += p.vx * dt
+        p.wob += dt * 2
+        p.y += Math.sin(p.wob) * 10 * dt
+        p.cool -= dt
+        if (p.cool <= 0 && p.x > 20 && p.x < world.w - 20) {
+          world.codes.push(newCode(world, p.x, p.y + 10 * s, (Math.random() - 0.5) * 30 + p.vx * 0.15, 30 + Math.random() * 40))
+          p.cool = lerp(1.15, 0.5, k) + Math.random() * 0.45
+        }
+        if (p.x < -80 || p.x > world.w + 80) world.planes.splice(i, 1)
+      }
     }
     if (world.t >= round) return 'over'
   }
 
-  const gravity = 230 * (s / 1.4)
+  const reach = (hunting ? 19 : 14) * s
   for (let i = world.codes.length - 1; i >= 0; i--) {
     const c = world.codes[i]
     c.vy += gravity * dt
-    c.x += (c.vx + world.tilt * 22) * dt
+    c.x += (c.vx + (hunting ? 0 : world.tilt * 22)) * dt
     c.y += c.vy * dt
     c.rot += c.spin * dt
     let gone = false
     if (c.y > world.ground - 40 * s) {
       for (const wk of world.walkers) {
-        if (!wk.exploded && Math.abs(c.x - wk.x) < 14 * s) {
+        if (!wk.exploded && Math.abs(c.x - wk.x) < reach) {
           wk.exploded = true
-          wk.respawn = 2.4
-          world.hits += 1
+          wk.respawn = hunting ? 1.6 : 2.4
+          if (hunting) {
+            world.score += 1
+            world.pops.push({ x: wk.x, y: world.ground - 54 * s, life: 1, text: '¡Toma!' })
+          } else world.hits += 1
           burst(world, wk.x, world.ground - 18 * s, 26, '#ffffff', 220 * (s / 1.4))
           gone = true
           break
@@ -173,7 +257,7 @@ function step(world: World, dt: number, playing: boolean, round: number) {
   for (let i = world.pops.length - 1; i >= 0; i--) {
     const p = world.pops[i]
     p.y -= 40 * dt
-    p.life -= dt * 1.6
+    p.life -= dt * 1.4
     if (p.life <= 0) world.pops.splice(i, 1)
   }
   return null
@@ -197,9 +281,13 @@ function catchAt(world: World, x: number, y: number, radius: number) {
   return true
 }
 
-function catchLowest(world: World) {
-  if (!world.codes.length) return false
-  const lowest = world.codes.reduce((a, b) => (b.y > a.y ? b : a))
+/** Con teclado, el espacio atrapa solo el código que ya está cerca de los muñecos, y de uno en uno. */
+function catchNearGround(world: World) {
+  if (world.keyCool > 0) return false
+  world.keyCool = 0.32
+  const danger = world.codes.filter((c) => c.y > world.ground - world.h * 0.45)
+  if (!danger.length) return false
+  const lowest = danger.reduce((a, b) => (b.y > a.y ? b : a))
   return catchAt(world, lowest.x, lowest.y, 1)
 }
 
@@ -234,7 +322,7 @@ function drawWalker(ctx: CanvasRenderingContext2D, wk: Walker, ground: number, s
   ctx.moveTo(px, headY - 7.5 * s)
   ctx.lineTo(px, headY - 11 * s)
   ctx.stroke()
-  ctx.fillStyle = '#ffffff'
+  ctx.fillStyle = wk.panic > 0 ? '#fbbf24' : '#ffffff'
   ctx.beginPath()
   ctx.arc(px, headY - 12 * s, 1.5 * s, 0, Math.PI * 2)
   ctx.fill()
@@ -242,11 +330,12 @@ function drawWalker(ctx: CanvasRenderingContext2D, wk: Walker, ground: number, s
   roundRect(ctx, px - 5 * s, headY + 8 * s, 10 * s, 10 * s, 3 * s)
   ctx.fill()
   ctx.stroke()
+  const arms = wk.panic > 0 ? 12 * s : 0
   ctx.beginPath()
   ctx.moveTo(px - 4 * s, headY + 11 * s)
-  ctx.lineTo(px - 7 * s - armSwing * 0.7, py - 7 * s)
+  ctx.lineTo(px - 7 * s - armSwing * 0.7, py - 7 * s - arms)
   ctx.moveTo(px + 4 * s, headY + 11 * s)
-  ctx.lineTo(px + 7 * s + armSwing * 0.7, py - 7 * s)
+  ctx.lineTo(px + 7 * s + armSwing * 0.7, py - 7 * s - arms)
   ctx.moveTo(px - 2.5 * s, py - 8 * s)
   ctx.lineTo(px - 3 * s - legSwing, ground)
   ctx.moveTo(px + 2.5 * s, py - 8 * s)
@@ -255,12 +344,13 @@ function drawWalker(ctx: CanvasRenderingContext2D, wk: Walker, ground: number, s
   ctx.restore()
 }
 
-function drawPlane(ctx: CanvasRenderingContext2D, p: Plane, s: number) {
+function drawPlane(ctx: CanvasRenderingContext2D, x: number, y: number, facing: number, s: number, mine = false) {
   ctx.save()
-  ctx.translate(p.x, p.y)
-  ctx.scale((p.vx >= 0 ? 1 : -1) * s * 0.9, s * 0.9)
+  ctx.translate(x, y)
+  const size = mine ? 1.15 : 0.9
+  ctx.scale(facing * s * size, s * size)
   ctx.strokeStyle = '#ffffff'
-  ctx.fillStyle = '#18181b'
+  ctx.fillStyle = mine ? '#1f2937' : '#18181b'
   ctx.lineWidth = 1.5
   ctx.beginPath()
   ctx.moveTo(25, 0)
@@ -273,12 +363,12 @@ function drawPlane(ctx: CanvasRenderingContext2D, p: Plane, s: number) {
   ctx.beginPath()
   ctx.moveTo(25, 0)
   ctx.lineTo(-4, 0)
-  ctx.strokeStyle = '#38bdf8'
+  ctx.strokeStyle = mine ? '#fbbf24' : '#38bdf8'
   ctx.stroke()
   ctx.restore()
 }
 
-function draw(ctx: CanvasRenderingContext2D, world: World, dpr: number) {
+function draw(ctx: CanvasRenderingContext2D, world: World, dpr: number, playing: boolean) {
   const { w, h, s, ground } = world
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, w, h)
@@ -289,7 +379,19 @@ function draw(ctx: CanvasRenderingContext2D, world: World, dpr: number) {
   ctx.lineTo(w, ground + 0.5)
   ctx.stroke()
   for (const wk of world.walkers) if (!wk.exploded) drawWalker(ctx, wk, ground, s)
-  for (const p of world.planes) drawPlane(ctx, p, s)
+  for (const p of world.planes) drawPlane(ctx, p.x, p.y, p.vx >= 0 ? 1 : -1, s)
+  if (world.mode === 'cazar' && playing) {
+    const p = world.player
+    // Guía de puntería: la vertical por donde caerá el código.
+    ctx.setLineDash([3, 7])
+    ctx.strokeStyle = 'rgba(251,191,36,0.35)'
+    ctx.beginPath()
+    ctx.moveTo(p.x, p.y + 12 * s)
+    ctx.lineTo(p.x, ground - 2)
+    ctx.stroke()
+    ctx.setLineDash([])
+    drawPlane(ctx, p.x, p.y + Math.sin(p.wob) * 2, p.target >= p.x ? 1 : -1, s, true)
+  }
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   for (const c of world.codes) {
@@ -321,16 +423,18 @@ function draw(ctx: CanvasRenderingContext2D, world: World, dpr: number) {
 type OrientationCtor = { requestPermission?: () => Promise<'granted' | 'denied'> }
 
 export function MunecosGame({ compact = false }: { compact?: boolean }) {
-  const round = compact ? 30 : 45
+  const round = compact ? ROUND.compact : ROUND.full
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const worldRef = useRef<World | null>(null)
   const phaseRef = useRef<Phase>('intro')
-  const [phase, setPhaseState] = useState<Phase>('intro')
-  const [hud, setHud] = useState({ score: 0, hits: 0, time: round })
-  const [best, setBest] = useState(0)
-  const [tilt, setTilt] = useState<'off' | 'on' | 'denied'>('off')
+  const modeRef = useRef<GameMode>('salvar')
   const kickRef = useRef<() => void>(() => {})
+  const [phase, setPhaseState] = useState<Phase>('intro')
+  const [mode, setModeState] = useState<GameMode>('salvar')
+  const [hud, setHud] = useState({ score: 0, hits: 0, thrown: 0, time: round })
+  const [best, setBest] = useState<Record<GameMode, number>>({ salvar: 0, cazar: 0 })
+  const [tilt, setTilt] = useState<'off' | 'on' | 'denied'>('off')
 
   const setPhase = (p: Phase) => {
     phaseRef.current = p
@@ -358,16 +462,19 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       const prev = worldRef.current
-      const next = makeWorld(w, h, compact)
+      const next = makeWorld(w, h, compact, modeRef.current)
       if (prev) {
         next.score = prev.score
         next.hits = prev.hits
+        next.thrown = prev.thrown
         next.t = prev.t
         next.codes = prev.codes.filter((c) => c.x < w)
         next.planes = prev.planes
+        next.player.x = Math.min(prev.player.x, w - 20)
+        next.player.target = next.player.x
       }
       worldRef.current = next
-      draw(ctx, next, dpr)
+      draw(ctx, next, dpr, phaseRef.current === 'playing')
     }
 
     const loop = (now: number) => {
@@ -380,20 +487,20 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
       if (phaseRef.current !== 'paused') {
         const result = step(world, dt, playing, round)
         if (result === 'over') {
-          setHud({ score: world.score, hits: world.hits, time: 0 })
+          setHud({ score: world.score, hits: world.hits, thrown: world.thrown, time: 0 })
           setPhase('over')
-          setBest((b) => Math.max(b, world.score))
+          setBest((b) => ({ ...b, [world.mode]: Math.max(b[world.mode], world.score) }))
           world.planes = []
           world.codes = []
         }
       }
-      draw(ctx, world, dpr)
+      draw(ctx, world, dpr, phaseRef.current === 'playing')
       if (playing) {
         const time = Math.max(0, Math.ceil(round - world.t))
-        const key = `${world.score}-${world.hits}-${time}`
+        const key = `${world.score}-${world.hits}-${world.thrown}-${time}`
         if (key !== lastHud) {
           lastHud = key
-          setHud({ score: world.score, hits: world.hits, time })
+          setHud({ score: world.score, hits: world.hits, thrown: world.thrown, time })
         }
       }
       schedule()
@@ -446,8 +553,10 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
 
   const kick = () => kickRef.current()
 
-  const start = async () => {
-    const Ctor = (typeof window !== 'undefined' ? window.DeviceOrientationEvent : undefined) as unknown as OrientationCtor | undefined
+  const start = async (next: GameMode) => {
+    const Ctor = (typeof window !== 'undefined' ? window.DeviceOrientationEvent : undefined) as unknown as
+      | OrientationCtor
+      | undefined
     if (Ctor && typeof Ctor.requestPermission === 'function' && tilt === 'off') {
       try {
         setTilt((await Ctor.requestPermission()) === 'granted' ? 'on' : 'denied')
@@ -455,19 +564,15 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
         setTilt('denied')
       }
     }
+    modeRef.current = next
+    setModeState(next)
     const world = worldRef.current
     if (world) {
-      world.t = 0
-      world.score = 0
-      world.hits = 0
-      world.codes = []
-      world.planes = []
-      world.shards = []
-      world.pops = []
-      world.spawn = 0.5
-      world.walkers = makeWalkers(world.w, compact ? 3 : 4)
+      const fresh = makeWorld(world.w, world.h, compact, next)
+      fresh.tilt = world.tilt
+      worldRef.current = fresh
     }
-    setHud({ score: 0, hits: 0, time: round })
+    setHud({ score: 0, hits: 0, thrown: 0, time: round })
     setPhase('playing')
     canvasRef.current?.focus()
     kick()
@@ -482,12 +587,28 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
     }
   }
 
+  const pointer = (e: PointerEvent<HTMLCanvasElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top }
+  }
+
   const onPointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
     const world = worldRef.current
     if (!world || phaseRef.current !== 'playing') return
-    const rect = e.currentTarget.getBoundingClientRect()
-    const radius = (e.pointerType === 'touch' ? 34 : 26) * (world.s / 1.4)
-    catchAt(world, e.clientX - rect.left, e.clientY - rect.top, radius)
+    const { x, y } = pointer(e)
+    if (world.mode === 'cazar') {
+      world.player.target = clamp(x, 20, world.w - 20)
+      world.player.x = world.player.target
+      drop(world)
+    } else {
+      catchAt(world, x, y, (e.pointerType === 'touch' ? 34 : 26) * (world.s / 1.4))
+    }
+  }
+
+  const onPointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
+    const world = worldRef.current
+    if (!world || world.mode !== 'cazar' || phaseRef.current !== 'playing' || e.pointerType === 'touch') return
+    world.player.target = clamp(pointer(e).x, 20, world.w - 20)
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -502,30 +623,51 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
     if (p !== 'playing') return
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
       e.preventDefault()
-      world.keyTilt = -1.4
+      world.keyMove = world.mode === 'cazar' ? -1 : -1.4
     } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
       e.preventDefault()
-      world.keyTilt = 1.4
+      world.keyMove = world.mode === 'cazar' ? 1 : 1.4
     } else if (e.key === ' ' || e.key === 'Spacebar') {
       e.preventDefault()
-      catchLowest(world)
+      if (e.repeat) return
+      if (world.mode === 'cazar') drop(world)
+      else catchNearGround(world)
     }
   }
   const onKeyUp = (e: KeyboardEvent<HTMLDivElement>) => {
     const world = worldRef.current
     if (!world) return
-    if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) world.keyTilt = 0
+    if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) world.keyMove = 0
   }
+
+  const hunting = mode === 'cazar'
+  const count = compact ? 'tres' : 'cuatro'
+  const label = hunting
+    ? `Juego, modo cazar: pilotas un avioncito y sueltas código sobre ${count} muñecos que intentan esquivarlo.`
+    : `Juego, modo salvar: ${count} muñecos caminan y unos avioncitos les tiran código. Atrápalo antes de que les caiga encima.`
 
   return (
     <div className={compact ? 'game game--compact' : 'game'} onKeyDown={onKeyDown} onKeyUp={onKeyUp}>
       <div className="game__hud" aria-hidden={phase === 'intro'}>
-        <p>
-          Código atrapado <strong>{hud.score}</strong>
-        </p>
-        <p>
-          Muñecos tocados <strong>{hud.hits}</strong>
-        </p>
+        {hunting ? (
+          <>
+            <p>
+              Muñecos cazados <strong>{hud.score}</strong>
+            </p>
+            <p>
+              Lanzamientos <strong>{hud.thrown}</strong>
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              Código atrapado <strong>{hud.score}</strong>
+            </p>
+            <p>
+              Muñecos tocados <strong>{hud.hits}</strong>
+            </p>
+          </>
+        )}
         <p>
           Tiempo <strong>{hud.time} s</strong>
         </p>
@@ -533,31 +675,34 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
       <div className="game__stage" ref={wrapRef}>
         <canvas
           ref={canvasRef}
-          className="game__canvas"
+          className={hunting ? 'game__canvas game__canvas--hunt' : 'game__canvas'}
           tabIndex={0}
           role="img"
-          aria-label={`Juego: ${compact ? 'tres' : 'cuatro'} muñecos caminan por el suelo y unos avioncitos de papel les tiran trozos de código. Atrapa el código antes de que les caiga encima.`}
+          aria-label={label}
           onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
         />
         {phase !== 'playing' && (
           <div className="game__overlay">
             {phase === 'intro' && (
               <>
-                <p className="game__title">Salva a los muñecos</p>
-                <p>
-                  {compact
-                    ? 'Toca el código antes de que les caiga encima.'
-                    : `Los avioncitos les tiran código. Tócalo antes de que les caiga encima. Tienes ${round} segundos.`}
-                </p>
+                <p className="game__title">Los muñecos</p>
+                <div className="game__modes">
+                  <button type="button" className="game__mode" onClick={() => start('salvar')}>
+                    <span className="game__mode-name">Salvar a los muñecos</span>
+                    <span className="game__mode-text">Atrapa el código que tiran los avioncitos.</span>
+                  </button>
+                  <button type="button" className="game__mode" onClick={() => start('cazar')}>
+                    <span className="game__mode-name">Cazar muñecos</span>
+                    <span className="game__mode-text">Pilota el avión y suéltales código. Esquivan.</span>
+                  </button>
+                </div>
                 {!compact && (
                   <p className="game__help">
-                    En el móvil, inclínalo para moverlos. Con teclado: flechas para moverlos y espacio para atrapar el código
-                    más bajo.
+                    {round} segundos por partida. En el móvil, inclínalo para moverte. Con teclado: flechas para moverte y
+                    espacio para atrapar o soltar código.
                   </p>
                 )}
-                <button type="button" className="btn btn--light" onClick={start}>
-                  Jugar
-                </button>
               </>
             )}
             {phase === 'paused' && (
@@ -571,17 +716,32 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
             {phase === 'over' && (
               <>
                 <p className="game__title">
-                  {hud.score === 1 ? 'Has atrapado 1 trozo de código' : `Has atrapado ${hud.score} trozos de código`}
+                  {hunting
+                    ? hud.score === 1
+                      ? 'Has cazado 1 muñeco'
+                      : `Has cazado ${hud.score} muñecos`
+                    : hud.score === 1
+                      ? 'Has atrapado 1 trozo de código'
+                      : `Has atrapado ${hud.score} trozos de código`}
                 </p>
                 <p>
-                  {hud.hits === 0
-                    ? 'Y ningún muñeco ha recibido un golpe.'
-                    : `Muñecos tocados: ${hud.hits}.`}{' '}
-                  {best > 0 && `Tu mejor partida: ${best}.`}
+                  {hunting
+                    ? hud.thrown
+                      ? `Con ${hud.thrown} lanzamientos: un ${Math.round((hud.score / hud.thrown) * 100)} % de puntería.`
+                      : 'No has soltado ni un trozo de código.'
+                    : hud.hits === 0
+                      ? 'Y ningún muñeco ha recibido un golpe.'
+                      : `Muñecos tocados: ${hud.hits}.`}{' '}
+                  {best[mode] > 0 && `Tu mejor partida: ${best[mode]}.`}
                 </p>
-                <button type="button" className="btn btn--light" onClick={start}>
-                  Otra vez
-                </button>
+                <div className="game__modes game__modes--row">
+                  <button type="button" className="btn btn--light" onClick={() => start(mode)}>
+                    Otra vez
+                  </button>
+                  <button type="button" className="btn btn--ghost-light" onClick={() => start(hunting ? 'salvar' : 'cazar')}>
+                    {hunting ? 'Jugar a salvarlos' : 'Jugar a cazarlos'}
+                  </button>
+                </div>
               </>
             )}
           </div>
@@ -593,10 +753,14 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
         )}
       </div>
       <p className="sr-only" aria-live="polite">
-        {phase === 'over' ? `Fin de la partida. Has atrapado ${hud.score} trozos de código.` : ''}
+        {phase === 'over'
+          ? hunting
+            ? `Fin de la partida. Has cazado ${hud.score} muñecos.`
+            : `Fin de la partida. Has atrapado ${hud.score} trozos de código.`
+          : ''}
       </p>
       {tilt === 'denied' && !compact && (
-        <p className="game__note">Sin permiso para el giroscopio: puedes jugar igual, tocando el código.</p>
+        <p className="game__note">Sin permiso para el giroscopio: puedes jugar igual, tocando la pantalla.</p>
       )}
     </div>
   )

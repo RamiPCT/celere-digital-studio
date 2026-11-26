@@ -61,8 +61,8 @@ export const projects: Project[] = [
     sector: 'Juego en la web',
     kind: 'propio',
     summary:
-      'Nuestros muñecos caminan, los avioncitos les tiran código y tú tienes que atraparlo antes de que les caiga encima. Con el móvil, inclínalo y se mueven.',
-    shows: ['Dibujado en canvas, sin librerías', 'Giroscopio del móvil', 'Se pausa cuando no lo ves'],
+      'Dos modos: salva a los muñecos atrapando el código que les tiran los avioncitos, o pilota tú el avión e intenta cazarlos mientras esquivan. Con el móvil, inclínalo y se mueven.',
+    shows: ['Dos modos de juego', 'Giroscopio del móvil', 'Dibujado en canvas, sin librerías'],
     href: '/trabajo/munecos',
     hrefLabel: 'Jugar a pantalla completa',
   },

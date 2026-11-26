@@ -12,7 +12,7 @@ export function MunecosPage() {
           </h1>
           <p className="munecos-hero__lead">
             Fueron lo primero que programamos para nuestra web: cuatro muñecos que caminan mientras unos avioncitos de
-            papel les tiran código. Ahora tienen su propio juego.
+            papel les tiran código. Ahora tienen su propio juego, con dos modos: salvarlos o cazarlos.
           </p>
         </div>
       </section>
@@ -35,12 +35,12 @@ export function MunecosPage() {
           </div>
           <ul className="munecos-how__list">
             <li>
-              <h3>Canvas y física sencilla</h3>
-              <p>Gravedad, colisiones y pedacitos que saltan al explotar, calculados unas sesenta veces por segundo.</p>
+              <h3>Muñecos que piensan un poco</h3>
+              <p>En el modo cazar, cada muñeco calcula dónde caerá el código y corre hacia el otro lado. Al final de la partida reaccionan antes.</p>
             </li>
             <li>
               <h3>El giroscopio del móvil</h3>
-              <p>Al inclinar el teléfono, los muñecos corren hacia ese lado. En iPhone, el navegador te pide permiso antes.</p>
+              <p>Al inclinar el teléfono, los muñecos o tu avión se mueven hacia ese lado. En iPhone, el navegador te pide permiso antes.</p>
             </li>
             <li>
               <h3>Teclado y movimiento reducido</h3>

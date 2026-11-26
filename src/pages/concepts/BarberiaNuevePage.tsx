@@ -12,7 +12,6 @@ const SERVICES = [
   { id: 'infantil', name: 'Corte infantil', minutes: 25, price: 12, text: 'Hasta 12 años, con paciencia incluida.' },
 ] as const
 type ServiceId = (typeof SERVICES)[number]['id']
-const MAX_MIN = 45
 
 const BARBERS = [
   { id: 'toni', name: 'Toni', craft: 'Clásicos y tijera', initial: 'T' },
@@ -33,47 +32,63 @@ function isBusy(barber: BarberId, day: string, slot: string) {
   return barber === 'cualquiera' ? v === 0 : v < 4
 }
 
+// Ficha de cada estilo: largo por zona, en milímetros (0 = no aplica).
 const STYLES = [
-  { id: 'degradado', name: 'Degradado', advice: 'Pide un corte con Edu: sube la máquina poco a poco y deja arriba el largo que quieras.', service: 'corte', barber: 'edu' },
-  { id: 'clasico', name: 'Clásico a tijera', advice: 'Toni trabaja con tijera y raya al lado. Pide un corte de 30 minutos.', service: 'corte', barber: 'toni' },
-  { id: 'rapado', name: 'Rapado', advice: 'Un rapado a máquina en 15 minutos, con cualquiera del equipo.', service: 'rapado', barber: 'cualquiera' },
-  { id: 'barba', name: 'Con barba', advice: 'Iris perfila la barba con navaja. Pide corte y barba, 45 minutos.', service: 'corte-barba', barber: 'iris' },
+  {
+    id: 'degradado',
+    name: 'Degradado',
+    zones: [
+      { zone: 'Nuca', mm: 0.5, label: 'Máquina del 0' },
+      { zone: 'Laterales', mm: 6, label: 'Del 1 al 2' },
+      { zone: 'Arriba', mm: 40, label: 'Tijera, 4 cm' },
+      { zone: 'Barba', mm: 0, label: 'Sin barba' },
+    ],
+    note: 'Edu sube la máquina poco a poco para que no se note el salto.',
+    service: 'corte',
+    barber: 'edu',
+  },
+  {
+    id: 'clasico',
+    name: 'Clásico a tijera',
+    zones: [
+      { zone: 'Nuca', mm: 15, label: 'Tijera, 1,5 cm' },
+      { zone: 'Laterales', mm: 20, label: 'Tijera, 2 cm' },
+      { zone: 'Arriba', mm: 50, label: 'Raya al lado, 5 cm' },
+      { zone: 'Barba', mm: 0, label: 'Sin barba' },
+    ],
+    note: 'Toni trabaja todo a tijera y deja el peinado marcado.',
+    service: 'corte',
+    barber: 'toni',
+  },
+  {
+    id: 'rapado',
+    name: 'Rapado',
+    zones: [
+      { zone: 'Nuca', mm: 6, label: 'Del 2' },
+      { zone: 'Laterales', mm: 6, label: 'Del 2' },
+      { zone: 'Arriba', mm: 6, label: 'Del 2' },
+      { zone: 'Barba', mm: 0, label: 'Sin barba' },
+    ],
+    note: 'Un solo número por toda la cabeza, en quince minutos.',
+    service: 'rapado',
+    barber: 'cualquiera',
+  },
+  {
+    id: 'barba',
+    name: 'Con barba',
+    zones: [
+      { zone: 'Nuca', mm: 3, label: 'Del 1' },
+      { zone: 'Laterales', mm: 3, label: 'Del 1' },
+      { zone: 'Arriba', mm: 30, label: 'Tijera, 3 cm' },
+      { zone: 'Barba', mm: 10, label: '1 cm, perfilada a navaja' },
+    ],
+    note: 'Iris iguala la barba con el lateral para que se vea todo de una pieza.',
+    service: 'corte-barba',
+    barber: 'iris',
+  },
 ] as const
 type StyleId = (typeof STYLES)[number]['id']
-
-function Head({ style }: { style: StyleId }) {
-  return (
-    <svg className="nueve-head" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
-      <ellipse cx="100" cy="122" rx="56" ry="68" fill="#e9d3bd" />
-      <rect x="78" y="176" width="44" height="40" fill="#e9d3bd" />
-      <ellipse cx="44" cy="126" rx="10" ry="16" fill="#dcbfa4" />
-      <ellipse cx="156" cy="126" rx="10" ry="16" fill="#dcbfa4" />
-      {style === 'degradado' && (
-        <>
-          <path d="M44 112 C44 50 156 50 156 112 L150 100 C140 78 60 78 50 100Z" fill="#1f1a17" />
-          <path d="M48 104 L52 132 L56 104Z M148 104 L152 132 L144 104Z" fill="#1f1a17" opacity="0.35" />
-          <path d="M52 66 C80 30 140 34 152 72 C130 56 82 52 52 66Z" fill="#1f1a17" />
-        </>
-      )}
-      {style === 'clasico' && (
-        <>
-          <path d="M42 120 C36 46 164 40 158 120 C150 92 130 70 92 72 C70 74 52 90 42 120Z" fill="#3a2a20" />
-          <path d="M86 72 L92 58" stroke="#e9d3bd" strokeWidth="3" />
-        </>
-      )}
-      {style === 'rapado' && <path d="M46 112 C46 52 154 52 154 112 C140 84 60 84 46 112Z" fill="#1f1a17" opacity="0.4" />}
-      {style === 'barba' && (
-        <>
-          <path d="M44 112 C44 50 156 50 156 112 C140 80 60 80 44 112Z" fill="#2b211b" />
-          <path d="M46 130 C50 200 150 200 154 130 C146 168 128 176 100 176 C72 176 54 168 46 130Z" fill="#2b211b" />
-          <path d="M80 150 C92 144 108 144 120 150" stroke="#2b211b" strokeWidth="7" strokeLinecap="round" fill="none" />
-        </>
-      )}
-      <circle cx="80" cy="124" r="4" fill="#1f1a17" />
-      <circle cx="120" cy="124" r="4" fill="#1f1a17" />
-    </svg>
-  )
-}
+const barWidth = (mm: number) => (mm <= 0 ? 0 : Math.max(4, Math.sqrt(mm / 50) * 100))
 
 export function BarberiaNuevePage() {
   const [service, setService] = useState<ServiceId>('corte-barba')
@@ -90,6 +105,8 @@ export function BarberiaNuevePage() {
   const slots = day === 'Sábado' ? SLOTS_SAT : SLOTS_WEEK
   const barberName = barber === 'cualquiera' ? 'el primer barbero libre' : BARBERS.find((b) => b.id === barber)!.name
   const styleInfo = STYLES.find((s) => s.id === style)!
+  const styleService = SERVICES.find((s) => s.id === styleInfo.service)!
+  const styleBarber = styleInfo.barber === 'cualquiera' ? 'cualquiera del equipo' : BARBERS.find((b) => b.id === styleInfo.barber)!.name
 
   const applyStyle = () => {
     setService(styleInfo.service)
@@ -125,12 +142,20 @@ export function BarberiaNuevePage() {
       </header>
 
       <section id="inicio" className="nueve-hero" aria-labelledby="nueve-title">
-        <p className="nueve-hero__nine" aria-hidden="true">
-          9
-        </p>
+        <div className="nueve-hero__mark" aria-hidden="true">
+          <span className="nueve-hero__nine">9</span>
+          <span className="nueve-pole">
+            <span className="nueve-pole__cap" />
+            <span className="nueve-pole__glass">
+              <span className="nueve-pole__stripes" />
+            </span>
+            <span className="nueve-pole__cap" />
+          </span>
+        </div>
         <div className="nueve-hero__text">
+          <p className="nueve-hero__since">Barbería de barrio en el centro de Alicante</p>
           <h1 id="nueve-title">Barbería Nueve</h1>
-          <p className="nueve-hero__lead">Corte y barba en el centro. Reserva en un minuto y llega a tu hora, sin esperas.</p>
+          <p className="nueve-hero__lead">Corte, barba y navaja. Reserva en un minuto y llega a tu hora, sin esperas.</p>
           <div className="nueve-hero__actions">
             <a className="nueve-btn nueve-btn--brass" href="#cita">
               Pedir cita
@@ -141,24 +166,27 @@ export function BarberiaNuevePage() {
           </div>
           <p className="nueve-hero__hours">Lunes a viernes, de 10:00 a 20:00. Sábados, de 9:00 a 14:00.</p>
         </div>
+        <div className="nueve-hero__floor" aria-hidden="true" />
       </section>
 
       <section id="servicios" className="nueve-services" aria-labelledby="nueve-services-title">
         <div className="nueve-wrap">
-          <h2 id="nueve-services-title" className="nueve-h2">
-            Servicios y precios
-          </h2>
+          <div className="nueve-services__head">
+            <h2 id="nueve-services-title" className="nueve-h2">
+              Servicios y precios
+            </h2>
+            <p>Precios cerrados. Lo que ves es lo que pagas, también los sábados.</p>
+          </div>
           <ul className="nueve-menu">
             {SERVICES.map((s) => (
               <li key={s.id}>
-                <div className="nueve-menu__head">
-                  <h3>{s.name}</h3>
-                  <p className="nueve-menu__price">{euro.format(s.price)}</p>
-                </div>
-                <p className="nueve-menu__text">{s.text}</p>
-                <p className="nueve-menu__time">
-                  <span className="nueve-menu__bar" style={{ width: `${(s.minutes / MAX_MIN) * 100}%` }} aria-hidden="true" />
-                  <span>{s.minutes} minutos</span>
+                <p className="nueve-menu__line">
+                  <span className="nueve-menu__name">{s.name}</span>
+                  <span className="nueve-menu__dots" aria-hidden="true" />
+                  <span className="nueve-menu__price">{euro.format(s.price)}</span>
+                </p>
+                <p className="nueve-menu__text">
+                  {s.text} <span className="nueve-menu__time">{s.minutes} min</span>
                 </p>
               </li>
             ))}
@@ -172,7 +200,7 @@ export function BarberiaNuevePage() {
             <h2 id="nueve-style-title" className="nueve-h2">
               ¿No sabes qué pedir?
             </h2>
-            <p className="nueve-style__lead">Elige el estilo que buscas y te decimos con quién y cuánto tiempo.</p>
+            <p className="nueve-style__lead">Elige el estilo que buscas y te enseñamos su ficha: qué largo va en cada zona, con quién y cuánto tarda.</p>
             <div className="nueve-chips" role="group" aria-label="Estilos">
               {STYLES.map((s) => (
                 <button key={s.id} type="button" aria-pressed={style === s.id} onClick={() => setStyle(s.id)}>
@@ -180,16 +208,31 @@ export function BarberiaNuevePage() {
                 </button>
               ))}
             </div>
-            <p className="nueve-style__advice" aria-live="polite">
-              {styleInfo.advice}
+          </div>
+          <article className="nueve-spec" aria-live="polite" aria-label={`Ficha del estilo ${styleInfo.name}`}>
+            <header className="nueve-spec__head">
+              <p className="nueve-spec__kicker">Ficha de estilo</p>
+              <h3>{styleInfo.name}</h3>
+            </header>
+            <ul className="nueve-spec__zones">
+              {styleInfo.zones.map((z) => (
+                <li key={z.zone}>
+                  <span className="nueve-spec__zone">{z.zone}</span>
+                  <span className="nueve-spec__bar" aria-hidden="true">
+                    <span style={{ width: `${barWidth(z.mm)}%` }} />
+                  </span>
+                  <span className="nueve-spec__value">{z.label}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="nueve-spec__note">{styleInfo.note}</p>
+            <p className="nueve-spec__meta">
+              {styleService.name}, {styleService.minutes} minutos, {euro.format(styleService.price)}. Con {styleBarber}.
             </p>
-            <button type="button" className="nueve-btn nueve-btn--green" onClick={applyStyle}>
+            <button type="button" className="nueve-btn nueve-btn--brass" onClick={applyStyle}>
               Reservar este estilo
             </button>
-          </div>
-          <div className="nueve-style__portrait">
-            <Head style={style} />
-          </div>
+          </article>
         </div>
       </section>
 
@@ -209,7 +252,7 @@ export function BarberiaNuevePage() {
               <p className="nueve-done__note">Esto es una demostración: no se ha reservado nada.</p>
               <button
                 type="button"
-                className="nueve-btn nueve-btn--green"
+                className="nueve-btn nueve-btn--brass"
                 onClick={() => {
                   setBooked(false)
                   setSlot(null)
@@ -309,6 +352,13 @@ export function BarberiaNuevePage() {
               </fieldset>
 
               <div className="nueve-summary">
+                <p className="nueve-summary__kicker">Tu cita</p>
+                <p className="nueve-summary__text" aria-live="polite">
+                  {slot
+                    ? `${chosen.name} con ${barberName}, el ${day.toLowerCase()} a las ${slot}.`
+                    : 'Elige una hora libre para terminar.'}
+                </p>
+                {slot && <p className="nueve-summary__price">{euro.format(chosen.price)}</p>}
                 <label htmlFor="nueve-name">Tu nombre</label>
                 <input
                   id="nueve-name"
@@ -321,15 +371,10 @@ export function BarberiaNuevePage() {
                   <input type="checkbox" checked={reminder} onChange={(e) => setReminder(e.target.checked)} />
                   Recordatorio por WhatsApp el día antes
                 </label>
-                <p className="nueve-summary__text" aria-live="polite">
-                  {slot
-                    ? `${chosen.name} con ${barberName}, el ${day.toLowerCase()} a las ${slot}. ${euro.format(chosen.price)}.`
-                    : 'Elige una hora libre para terminar.'}
-                </p>
                 <button type="button" className="nueve-btn nueve-btn--brass" disabled={!slot} onClick={() => setBooked(true)}>
                   Confirmar cita
                 </button>
-                <p className="nueve-step__hint">Puedes cambiarla o anularla gratis hasta dos horas antes.</p>
+                <p className="nueve-summary__hint">Puedes cambiarla o anularla gratis hasta dos horas antes.</p>
               </div>
             </div>
           )}
@@ -344,7 +389,7 @@ export function BarberiaNuevePage() {
           <ul className="nueve-team__list">
             {BARBERS.map((b) => (
               <li key={b.id}>
-                <span className="nueve-team__initial" aria-hidden="true">
+                <span className="nueve-coin" aria-hidden="true">
                   {b.initial}
                 </span>
                 <h3>{b.name}</h3>
@@ -363,19 +408,23 @@ export function BarberiaNuevePage() {
               Nueve cortes y el décimo, gratis
             </h2>
             <p>Cada corte suma un sello. Con nueve, el siguiente te lo regalamos. Sin tarjetas de cartón que se pierden.</p>
-            <div className="nueve-card__actions">
-              <button type="button" className="nueve-btn nueve-btn--green" onClick={() => setStamps((n) => (n >= 9 ? 0 : n + 1))}>
-                {stamps >= 9 ? 'Empezar otra tarjeta' : 'Sumar un corte'}
-              </button>
-            </div>
+            <button type="button" className="nueve-btn nueve-btn--dark" onClick={() => setStamps((n) => (n >= 9 ? 0 : n + 1))}>
+              {stamps >= 9 ? 'Empezar otra tarjeta' : 'Sumar un corte'}
+            </button>
           </div>
-          <div className="nueve-stamps" role="img" aria-label={`${stamps} de 9 sellos`}>
-            {Array.from({ length: 9 }, (_, i) => (
-              <span key={i} className={i < stamps ? 'is-on' : undefined}>
-                {i + 1}
-              </span>
-            ))}
-            <p className="nueve-stamps__status" aria-live="polite">
+          <div className="nueve-loyalty" role="img" aria-label={`Tarjeta de cliente: ${stamps} de 9 sellos`}>
+            <div className="nueve-loyalty__head">
+              <span>Barbería Nueve</span>
+              <span>Tarjeta de cliente</span>
+            </div>
+            <div className="nueve-loyalty__stamps">
+              {Array.from({ length: 9 }, (_, i) => (
+                <span key={i} className={i < stamps ? 'is-on' : undefined}>
+                  {i < stamps ? '9' : i + 1}
+                </span>
+              ))}
+            </div>
+            <p className="nueve-loyalty__status" aria-live="polite">
               {stamps >= 9 ? 'El próximo corte es gratis.' : `Te faltan ${9 - stamps} para el corte gratis.`}
             </p>
           </div>
@@ -418,8 +467,8 @@ export function BarberiaNuevePage() {
       <ConceptFooter slug="barberia-nueve">
         <h2>Así sería la web de una barbería con nosotros.</h2>
         <p>
-          Servicios con precio y duración, cita en tres pasos sin horas imposibles y una tarjeta de fidelidad que no se
-          pierde. Se puede conectar con la agenda que ya uséis.
+          Servicios con precio y duración, fichas de estilo para que nadie se equivoque al pedir, cita en tres pasos y
+          una tarjeta de fidelidad que no se pierde. Se puede conectar con la agenda que ya uséis.
         </p>
       </ConceptFooter>
     </div>
