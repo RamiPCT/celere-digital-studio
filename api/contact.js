@@ -29,6 +29,7 @@ export async function POST(request) {
   const contact = clean(data?.contact)
   const need = clean(data?.need)
   const message = clean(data?.message)
+  const source = clean(data?.source).slice(0, 120)
   if (!name || !contact || data?.consent !== true) return json({ ok: false, error: 'missing_fields' }, 422)
 
   const key = process.env.RESEND_API_KEY
@@ -41,6 +42,7 @@ export async function POST(request) {
     `Negocio: ${business || '—'}`,
     `Contacto: ${contact}`,
     `Necesita: ${need || '—'}`,
+    `Origen de la visita: ${source || 'desconocido'}`,
     '',
     message || '(sin mensaje)',
     '',

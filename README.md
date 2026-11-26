@@ -37,6 +37,20 @@ npm run preview   # sirve dist/ para probar el resultado final
 | `VITE_VERCEL_ANALYTICS` | Opcional | `1` para añadir Vercel Web Analytics (sin cookies). Activadlo antes en el panel. |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Para el formulario | Sin ellas el formulario ofrece enviar lo mismo por WhatsApp. |
 
+## Medición
+
+Sin cookies. Con `VITE_VERCEL_ANALYTICS=1` (y Web Analytics activado en un plan Pro, que es el que admite eventos personalizados) se registran estos eventos:
+
+| Evento | Cuándo |
+| --- | --- |
+| `cta_click` | Clic en «Pedir presupuesto» de la cabecera o en el botón principal de la portada |
+| `whatsapp_click`, `email_click` | Clic en WhatsApp o en el email (con el lugar de la página) |
+| `project_view` | Cambio de proyecto en la sección Trabajo |
+| `lead_form` | Formulario enviado (necesidad y origen de la visita) |
+| `campaign_visit` | Visita que llega con `utm_source` en el enlace |
+
+El email de cada solicitud incluye el origen de la visita: los parámetros UTM del enlace o, si no hay, el dominio desde el que se llegó. Usad siempre enlaces con UTM, por ejemplo `?utm_source=instagram&utm_medium=bio` en la biografía o `?utm_source=qr&utm_medium=impreso&utm_campaign=revision` en las hojas que dejáis en los negocios.
+
 ## Antes de publicar en producción
 
 1. Completar `src/content/legal.ts` (titular, NIF, dirección, email).

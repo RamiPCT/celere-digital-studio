@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { needs } from '../content/home'
 import { formatPhone, site, whatsappLink } from '../site'
-import { track } from '../lib/track'
+import { track, visitSource } from '../lib/track'
 
 type Status = 'idle' | 'sending' | 'sent' | 'fallback' | 'error'
 
@@ -40,16 +40,22 @@ export function Contact() {
     event.preventDefault()
     if (!validate()) return
     const honeypot = (event.currentTarget.elements.namedItem('website') as HTMLInputElement | null)?.value || ''
+    const source = visitSource()
     setStatus('sending')
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, website: honeypot, elapsed: Date.now() - (startedAt.current || Date.now()) }),
+        body: JSON.stringify({
+          ...fields,
+          source,
+          website: honeypot,
+          elapsed: Date.now() - (startedAt.current || Date.now()),
+        }),
       })
       if (res.ok) {
         setStatus('sent')
-        track('lead_form', { need: fields.need })
+        track('lead_form', { need: fields.need, source })
         setFields(EMPTY)
       } else {
         setStatus(res.status === 422 ? 'error' : 'fallback')
