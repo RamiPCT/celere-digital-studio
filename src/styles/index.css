@@ -1,0 +1,7 @@
+/* Estilos de Célere. Sin utilidades de Tailwind: el sistema vive en estas hojas
+   (tokens y base → maquetación → portada → trabajo → secciones). */
+@import './base.css';
+@import './layout.css';
+@import './hero.css';
+@import './work.css';
+@import './sections.css';
