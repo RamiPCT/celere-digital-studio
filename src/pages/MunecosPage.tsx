@@ -11,8 +11,8 @@ export function MunecosPage() {
             Los muñecos de Célere
           </h1>
           <p className="munecos-hero__lead">
-            Fueron lo primero que programamos para nuestra web: cuatro muñecos que caminan mientras unos avioncitos de
-            papel les tiran código. Ahora tienen su propio juego, con dos modos: salvarlos o cazarlos.
+            Fueron lo primero que programamos para nuestra web. Ahora tienen su propio juego: pilota el avión, suéltales
+            código y caza todos los que puedas en un minuto. Ellos esquivan. Cuando acabes, reta a alguien a superarte.
           </p>
         </div>
       </section>
@@ -36,7 +36,25 @@ export function MunecosPage() {
           <ul className="munecos-how__list">
             <li>
               <h3>Muñecos que piensan un poco</h3>
-              <p>En el modo cazar, cada muñeco calcula dónde caerá el código y corre hacia el otro lado. Al final de la partida reaccionan antes.</p>
+              <p>Cada muñeco calcula dónde caerá tu código y corre hacia el otro lado. En cada oleada reaccionan antes.</p>
+            </li>
+            <li>
+              <h3>Cinco tipos de muñeco</h3>
+              <p>
+                Los de siempre, los rápidos con gorra, los del casco (dos golpes), el gigante (tres) y el dorado, que vale
+                10 puntos y se escapa si no lo pillas.
+              </p>
+            </li>
+            <li>
+              <h3>Combos y globos</h3>
+              <p>
+                Caza seguido para multiplicar hasta por cinco. Atraviesa los globos para conseguir ráfaga, bombas, cámara
+                lenta o cinco segundos más.
+              </p>
+            </li>
+            <li>
+              <h3>Retos para compartir</h3>
+              <p>Al acabar, «Retar a alguien» manda tu puntuación con un enlace: quien lo abra juega para superarte.</p>
             </li>
             <li>
               <h3>El giroscopio del móvil</h3>

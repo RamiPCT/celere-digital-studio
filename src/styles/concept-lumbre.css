@@ -108,28 +108,79 @@
   }
 }
 
-/* Portada */
+/* Portada: el torno, junto a la ventana del taller */
 .lum-hero {
+  position: relative;
   display: grid;
   gap: 2.5rem;
-  max-width: 84rem;
+  max-width: 88rem;
+  min-height: calc(100svh - 6.6rem);
   margin-inline: auto;
-  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
+}
+
+.lum-hero__kicker {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--cobalto);
 }
 
 .lum-hero h1 {
-  max-width: 13ch;
+  max-width: 11ch;
+  margin-top: 0.6rem;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(3rem, 1.4rem + 5.4vw, 6.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: clamp(3.1rem, 1.4rem + 5.8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
 }
 
 .lum-hero__lead {
-  max-width: 38ch;
-  margin: 1.75rem 0 2.25rem;
+  max-width: 36ch;
+  margin: 1.5rem 0 2rem;
   font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.lum-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.lum-btn.lum-btn--line {
+  border: 1.5px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+}
+
+.lum-btn.lum-btn--line:hover {
+  background: var(--tinta);
+  color: var(--white);
+}
+
+.lum-hero__kiln {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(23, 34, 56, 0.16);
+}
+
+.lum-hero__temp {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(90deg, #b4361c 0%, #e0862f 50%, #f2c14e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lum-hero__temp-label {
+  font-size: 0.95rem;
   color: var(--muted);
 }
 
@@ -139,23 +190,86 @@
   margin: 0;
 }
 
-.lum-hero__stage {
+/* El rincón del taller */
+.lum-studio {
   position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  width: min(32rem, 100%);
+  aspect-ratio: 1 / 1.05;
+  width: min(36rem, 100%);
   justify-self: center;
-  border-radius: 50%;
+  overflow: hidden;
+  border-radius: 999px 999px 24px 24px;
   background:
-    radial-gradient(circle at 50% 30%, #ffffff 0%, rgba(255, 255, 255, 0) 55%),
-    radial-gradient(circle at 50% 50%, var(--celadon-100) 0%, #c9d9cf 100%);
-  box-shadow: inset 0 -30px 60px -30px rgba(23, 34, 56, 0.25);
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 62%, rgba(23, 34, 56, 0.06) 62.4%, rgba(23, 34, 56, 0) 64%),
+    radial-gradient(ellipse 80% 60% at 30% 20%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #dfe9e2 0%, #cfdcd3 62%, #c2b5a5 62%, #b3a594 100%);
+  box-shadow: inset 0 0 0 1px rgba(23, 34, 56, 0.08);
+}
+
+/* La luz de la ventana cayendo en diagonal */
+.lum-studio__light {
+  position: absolute;
+  top: -10%;
+  left: 8%;
+  width: 46%;
+  height: 92%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  clip-path: polygon(18% 0, 62% 0, 100% 100%, 40% 100%);
+  mix-blend-mode: soft-light;
+}
+
+.lum-studio__shelf {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 30%;
+  display: flex;
+  align-items: flex-end;
+  gap: 3%;
+  padding: 0 4%;
+  border-bottom: 10px solid #a48f78;
+  filter: drop-shadow(0 10px 8px rgba(23, 34, 56, 0.12));
+}
+
+.lum-studio__small:last-child {
+  margin-left: auto;
+}
+
+.lum-studio__small {
+  width: 22%;
+  height: auto;
+  margin-bottom: -6%;
+}
+
+.lum-wheel {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  display: grid;
+  justify-items: center;
+  width: 78%;
+  translate: -50% 0;
 }
 
 .lum-hero__vase {
-  width: 84%;
+  position: relative;
+  z-index: 1;
+  width: 78%;
   height: auto;
+  margin-bottom: -15%;
+  filter: drop-shadow(0 18px 18px rgba(23, 34, 56, 0.22));
+}
+
+.lum-wheel__head {
+  width: 100%;
+  height: auto;
+}
+
+.lum-wheel__base {
+  width: 32%;
+  height: 2.2rem;
+  margin-top: -0.4rem;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(90deg, #5d5248, #8a7c6e 45%, #4e443b);
 }
 
 .lum-glaze {
@@ -171,6 +285,16 @@
 @media (prefers-reduced-motion: no-preference) {
   .lum-hero__shine {
     animation: lum-turn 4.8s linear infinite;
+  }
+
+  .lum-wheel__groove {
+    animation: lum-groove 1.6s linear infinite;
+  }
+}
+
+@keyframes lum-groove {
+  to {
+    stroke-dashoffset: -60;
   }
 }
 
@@ -218,9 +342,8 @@
 
 @media (min-width: 60rem) {
   .lum-hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    min-height: min(46rem, calc(100vh - 7rem));
   }
 }
 

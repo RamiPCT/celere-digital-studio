@@ -218,3 +218,148 @@ export function SalMap() {
     </svg>
   )
 }
+
+/**
+ * Portada: atardecer en el puerto. El monte con el castillo a la izquierda, el faro y los mástiles a la derecha,
+ * y el sol poniéndose sobre el agua. Se dibuja a sangre detrás del texto (preserveAspectRatio slice).
+ */
+export function SalScene() {
+  const waves = useMemo(() => {
+    const rnd = seeded(23)
+    return Array.from({ length: 34 }, (_, i) => {
+      const y = 652 + Math.pow(i / 34, 1.6) * 340
+      const x = rnd() * 1600
+      const w = 40 + rnd() * 160 * (0.4 + i / 34)
+      return { x, y, w, o: 0.08 + rnd() * 0.14, d: i % 3 }
+    })
+  }, [])
+  const glints = useMemo(() => {
+    const rnd = seeded(31)
+    return Array.from({ length: 22 }, (_, i) => {
+      const y = 650 + i * 15 + rnd() * 6
+      const spread = 30 + i * 9
+      const w = (1 - i / 26) * (60 + rnd() * 90)
+      return { x: 880 - w / 2 + (rnd() - 0.5) * spread, y, w, o: 0.75 - i * 0.028 }
+    })
+  }, [])
+  return (
+    <svg className="sal-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sal-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#081633" />
+          <stop offset="0.5" stopColor="#173679" />
+          <stop offset="0.8" stopColor="#5f5b98" />
+          <stop offset="0.93" stopColor="#d9895a" />
+          <stop offset="1" stopColor="#f6b84e" />
+        </linearGradient>
+        <linearGradient id="sal-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a4a9a" />
+          <stop offset="0.35" stopColor="#14306f" />
+          <stop offset="1" stopColor="#081633" />
+        </linearGradient>
+        <radialGradient id="sal-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#fff3cf" />
+          <stop offset="0.6" stopColor="#ffd77a" />
+          <stop offset="1" stopColor="#f3a93a" />
+        </radialGradient>
+        <radialGradient id="sal-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ffc861" stopOpacity="0.55" />
+          <stop offset="0.45" stopColor="#f09a4a" stopOpacity="0.18" />
+          <stop offset="1" stopColor="#f09a4a" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="sal-above">
+          <rect x="0" y="0" width="1600" height="640" />
+        </clipPath>
+      </defs>
+
+      <rect width="1600" height="640" fill="url(#sal-sky)" />
+      <circle cx="880" cy="640" r="520" fill="url(#sal-glow)" />
+      <g clipPath="url(#sal-above)">
+        <circle className="sal-scene__sun" cx="880" cy="652" r="74" fill="url(#sal-sun)" />
+      </g>
+
+      {/* Estrellas tempranas */}
+      <g fill="#ffffff">
+        {[
+          [140, 90, 1.4],
+          [380, 160, 1],
+          [610, 70, 1.2],
+          [930, 120, 1],
+          [1180, 60, 1.5],
+          [1420, 150, 1.1],
+          [1520, 70, 0.9],
+          [820, 210, 0.8],
+        ].map(([x, y, r], i) => (
+          <circle key={i} className="sal-scene__star" cx={x} cy={y} r={r} opacity={0.7} style={{ animationDelay: `${i * 0.7}s` }} />
+        ))}
+      </g>
+
+      {/* El monte Benacantil con el castillo */}
+      <path
+        d="M330 640 C380 628 420 604 460 572 C490 548 512 520 532 500 L540 500 L540 486 L552 486 L552 494 L562 494 L562 482 L574 482 L574 494 L584 494 L584 484 L596 484 L596 500 L606 500 L612 488 L620 488 L626 500 C650 520 676 552 708 580 C740 606 780 626 830 640 Z"
+        fill="#132a60"
+      />
+      <path d="M560 482 L560 466 L568 466 L568 482Z M567 466 L567 456" fill="#132a60" stroke="#132a60" strokeWidth="1.5" />
+      <path d="M0 640 L0 616 C120 606 240 616 360 628 C420 634 470 638 520 640Z" fill="#0d1f4a" />
+      <path d="M720 640 C790 632 860 630 960 636 L980 640Z" fill="#0d1f4a" />
+
+      {/* Espigón, faro y mástiles */}
+      <path d="M980 640 L1000 628 L1600 618 L1600 640Z" fill="#0b1a3f" />
+      <g fill="#0b1a3f">
+        <path d="M1066 628 L1070 548 L1086 548 L1090 628Z" />
+        <rect x="1064" y="540" width="28" height="8" rx="1" />
+        <path d="M1068 540 L1078 522 L1088 540Z" />
+      </g>
+      <rect x="1068" y="566" width="20" height="9" fill="#c8323a" opacity="0.8" />
+      <rect x="1067" y="592" width="22" height="9" fill="#c8323a" opacity="0.8" />
+      <circle className="sal-scene__lamp" cx="1078" cy="533" r="5" fill="#ffe08a" />
+      <g stroke="#0b1a3f" strokeWidth="2.2">
+        {[1210, 1262, 1300, 1356, 1418, 1470, 1530].map((x, i) => (
+          <line key={x} x1={x} y1={624} x2={x} y2={548 + (i % 3) * 18} />
+        ))}
+      </g>
+      <g fill="#0b1a3f">
+        {[1210, 1300, 1418, 1530].map((x, i) => (
+          <path key={x} d={`M${x + 3} ${560 + (i % 2) * 14} L${x + 3} 612 L${x + 34} 612Z`} opacity="0.9" />
+        ))}
+        {[1190, 1250, 1290, 1345, 1405, 1460, 1520].map((x) => (
+          <path key={x} d={`M${x} 618 L${x + 44} 618 L${x + 38} 628 L${x + 6} 628Z`} />
+        ))}
+      </g>
+
+      {/* Mar */}
+      <rect y="640" width="1600" height="360" fill="url(#sal-sea)" />
+      <g className="sal-scene__waves" stroke="#b9c9f0" strokeLinecap="round">
+        {waves.map((w, i) => (
+          <line key={i} className={`sal-scene__wave sal-scene__wave--${w.d}`} x1={w.x} y1={w.y} x2={w.x + w.w} y2={w.y} strokeOpacity={w.o} strokeWidth={1.2 + (w.y - 640) / 220} />
+        ))}
+      </g>
+      <g className="sal-scene__glints" fill="#ffd77a">
+        {glints.map((g, i) => (
+          <rect key={i} x={g.x} y={g.y} width={g.w} height={2 + i * 0.25} rx="1.5" opacity={Math.max(0.08, g.o)} />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+/** Vapor que sube de la paella. */
+export function SalSteam() {
+  return (
+    <svg className="sal-steam" viewBox="0 0 300 260" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sal-steam-g" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {[
+        'M90 250 C70 210 110 180 90 140 C70 100 110 70 95 20',
+        'M150 255 C130 215 170 185 150 140 C130 95 170 65 150 10',
+        'M210 250 C190 210 230 180 210 140 C190 100 225 75 205 25',
+      ].map((d, i) => (
+        <path key={i} className="sal-steam__wisp" d={d} stroke="url(#sal-steam-g)" strokeWidth="14" strokeLinecap="round" fill="none" style={{ animationDelay: `${i * 1.3}s` }} />
+      ))}
+    </svg>
+  )
+}

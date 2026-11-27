@@ -3,6 +3,7 @@ import {
   commitments,
   faqs,
   launchOffer,
+  marketing,
   plans,
   pricingNote,
   services,
@@ -38,6 +39,60 @@ export function Services() {
           ))}
         </ul>
         <p className="services__extra">{servicesExtra}</p>
+      </div>
+    </section>
+  )
+}
+
+export function Marketing() {
+  return (
+    <section id="marketing" className="section section--ink marketing" aria-labelledby="marketing-title">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="marketing-title" className="section-title">
+            {marketing.title}
+          </h2>
+          <p className="section-lead">{marketing.lead}</p>
+        </div>
+
+        <ol className="marketing__path">
+          {marketing.services.map((s, i) => (
+            <li key={s.name} className="marketing__item">
+              <p className="marketing__stage">
+                <span className="marketing__dot" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {s.stage}
+              </p>
+              <h3 className="marketing__name">{s.name}</h3>
+              <p className="marketing__text">{s.text}</p>
+              <ul className="marketing__includes">
+                {s.includes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="marketing__price">{s.from}</p>
+              {s.note && <p className="marketing__note">{s.note}</p>}
+            </li>
+          ))}
+        </ol>
+
+        <div className="marketing__foot">
+          <div className="marketing__report">
+            <h3 className="marketing__report-title">{marketing.report.title}</h3>
+            <ul>
+              {marketing.report.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="marketing__promise">
+            <p>{marketing.promise}</p>
+            <a className="btn btn--light" href="#contacto">
+              Hablar de marketing
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )

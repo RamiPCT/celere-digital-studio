@@ -144,17 +144,135 @@
   }
 }
 
-.game__pause {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  min-height: 2.25rem;
-  padding: 0 0.95rem;
+.game__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.game__controls {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.game__chip {
+  min-height: 2rem;
+  padding: 0 0.85rem;
   border: 1px solid var(--line-ink);
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.55);
   color: var(--corona);
   font-size: 0.875rem;
+}
+
+.game__chip:hover {
+  border-color: var(--paper);
+}
+
+.game__chip[aria-pressed='false'] {
+  color: var(--silver);
+}
+
+/* Modo estrella: cazar */
+.game__mode--star {
+  position: relative;
+  border-color: rgba(251, 191, 36, 0.7);
+  background:
+    radial-gradient(ellipse 80% 120% at 0% 0%, rgba(251, 191, 36, 0.16), transparent 60%),
+    rgba(0, 0, 0, 0.6);
+}
+
+.game__mode--star:hover {
+  border-color: #fbbf24;
+}
+
+.game__mode-badge {
+  justify-self: start;
+  margin-bottom: 0.2rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.game__challenge {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 999px;
+  color: #fde68a;
+  font-size: var(--step--1);
+}
+
+.game__challenge strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.game__kicker {
+  color: #fbbf24;
+  font-size: var(--step--1);
+}
+
+.game__score {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--paper);
+}
+
+.game__score span {
+  font-family: var(--text);
+  font-weight: 400;
+  font-size: var(--step-0);
+  letter-spacing: 0;
+  color: var(--silver);
+}
+
+.game__rank {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+  color: #fde68a;
+}
+
+.game__stats {
+  color: var(--silver);
+  font-size: var(--step--1);
+}
+
+.game__link {
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--corona);
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.game__shared {
+  min-height: 1.2em;
+  color: var(--silver);
+  font-size: var(--step--1);
+}
+
+.game__combo.is-on strong {
+  color: #fbbf24;
+}
+
+.game__power {
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #bae6fd;
 }
 
 .game__note {
@@ -211,6 +329,32 @@
   padding: 0 1rem;
   font-size: 0.9rem;
 }
+
+.game--compact .game__stats,
+.game--compact .game__shared:empty,
+.game--compact .game__controls .game__chip:first-child {
+  display: none;
+}
+
+.game--compact .game__chip {
+  min-height: 1.6rem;
+  padding: 0 0.6rem;
+  font-size: 11px;
+}
+
+.game--compact .game__score {
+  font-size: 3rem;
+}
+
+.game--compact .game__rank {
+  font-size: 1rem;
+}
+
+.game--compact .game__mode-badge {
+  font-size: 0.7rem;
+}
+
+
 
 /* Página */
 .munecos-hero {

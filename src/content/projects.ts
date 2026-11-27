@@ -61,8 +61,8 @@ export const projects: Project[] = [
     sector: 'Juego en la web',
     kind: 'propio',
     summary:
-      'Dos modos: salva a los muñecos atrapando el código que les tiran los avioncitos, o pilota tú el avión e intenta cazarlos mientras esquivan. Con el móvil, inclínalo y se mueven.',
-    shows: ['Dos modos de juego', 'Giroscopio del móvil', 'Dibujado en canvas, sin librerías'],
+      'Pilota el avión y caza muñecos que esquivan: oleadas, cascos, un gigante, un muñeco dorado y globos con potenciadores. Al acabar, reta a alguien con tu puntuación.',
+    shows: ['Oleadas y combos', 'Retos para compartir', 'Dibujado en canvas, sin librerías'],
     href: '/trabajo/munecos',
     hrefLabel: 'Jugar a pantalla completa',
   },

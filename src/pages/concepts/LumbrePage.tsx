@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ConceptBar, ConceptFooter, PageSheet, euro } from './ConceptFrame'
 import { Piece, type Shape } from './lumbre-art'
 
@@ -44,6 +44,21 @@ const WORKSHOP_PRICE = 45
 
 export function LumbrePage() {
   const [heroGlaze, setHeroGlaze] = useState<GlazeId>('cobalto')
+  const [kiln, setKiln] = useState(1240)
+
+  // Al cargar, el horno «sube» hasta 1.240 °C. Con movimiento reducido se queda quieto.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const t0 = performance.now()
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / 1800)
+      setKiln(Math.round(20 + (1240 - 20) * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [])
   const [kind, setKind] = useState<Kind | 'todo'>('todo')
   const [chosen, setChosen] = useState<Record<string, GlazeId>>(() =>
     Object.fromEntries(PRODUCTS.map((p) => [p.id, p.glazes[0]])),
@@ -107,18 +122,63 @@ export function LumbrePage() {
 
       <section id="inicio" className="lum-hero" aria-labelledby="lum-title">
         <div className="lum-hero__text">
-          <h1 id="lum-title">Cerámica de taller, cocida a 1.240 grados.</h1>
+          <p className="lum-hero__kicker">Taller de cerámica en Alicante</p>
+          <h1 id="lum-title">Hecha a mano, cocida a fuego lento.</h1>
           <p className="lum-hero__lead">
-            Tazas, platos y jarrones hechos a mano en Alicante. Cada pieza sale del horno un poco distinta: por eso nos
-            gustan.
+            Tazas, platos y jarrones que salen del torno y del horno uno a uno. Ninguna pieza es igual a otra: por eso
+            nos gustan.
           </p>
-          <a className="lum-btn lum-btn--clay" href="#piezas">
-            Ver las piezas
-          </a>
+          <div className="lum-hero__actions">
+            <a className="lum-btn lum-btn--clay" href="#piezas">
+              Ver las piezas
+            </a>
+            <a className="lum-btn lum-btn--line" href="#talleres">
+              Reservar un taller
+            </a>
+          </div>
+          <div className="lum-hero__kiln">
+            <p className="lum-hero__temp" aria-label="1.240 grados">
+              {kiln.toLocaleString('es-ES').replace(/^(\d)(\d{3})$/, '$1.$2')} °C
+            </p>
+            <p className="lum-hero__temp-label">Temperatura de la cocción del esmalte</p>
+          </div>
         </div>
         <figure className="lum-hero__piece">
-          <div className="lum-hero__stage">
-            <Piece shape="vase" color={glazeOf(heroGlaze).color} uid="lh" className="lum-hero__vase" shine />
+          <div className="lum-studio">
+            <div className="lum-studio__light" aria-hidden="true" />
+            <div className="lum-studio__shelf" aria-hidden="true">
+              <Piece shape="bud" color={glazeOf('miel').color} uid="ls1" className="lum-studio__small" />
+              <Piece shape="cup" color={glazeOf('nieve').color} uid="ls2" className="lum-studio__small" />
+              <Piece shape="bowl" color={glazeOf('ceniza').color} uid="ls3" className="lum-studio__small" />
+            </div>
+            <div className="lum-wheel">
+              <Piece shape="vase" color={glazeOf(heroGlaze).color} uid="lh" className="lum-hero__vase" shine />
+              <svg className="lum-wheel__head" viewBox="0 0 300 70" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="lum-wheel-g" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#d9cfc2" />
+                    <stop offset="1" stopColor="#a89a8a" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="150" cy="40" rx="146" ry="26" fill="#7d7064" />
+                <ellipse cx="150" cy="32" rx="146" ry="26" fill="url(#lum-wheel-g)" />
+                {[118, 92, 66, 40].map((rx, i) => (
+                  <ellipse
+                    key={rx}
+                    className="lum-wheel__groove"
+                    cx="150"
+                    cy="32"
+                    rx={rx}
+                    ry={rx * 0.18}
+                    fill="none"
+                    stroke="#8f8274"
+                    strokeWidth="1.4"
+                    strokeDasharray={`${18 + i * 4} ${10 + i * 3}`}
+                  />
+                ))}
+              </svg>
+              <div className="lum-wheel__base" aria-hidden="true" />
+            </div>
           </div>
           <figcaption>
             <span>Prueba los esmaltes: {glazeOf(heroGlaze).name.toLowerCase()}</span>

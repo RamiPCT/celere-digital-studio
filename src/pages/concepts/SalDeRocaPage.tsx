@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ConceptBar, ConceptFooter, PageSheet, euro } from './ConceptFrame'
-import { Paellera, SalMap } from './sal-art'
+import { Paellera, SalMap, SalScene, SalSteam } from './sal-art'
 
 // Concepto: arrocería inventada. Ningún nombre, precio ni dirección corresponde a un negocio real.
 
@@ -156,12 +156,21 @@ export function SalDeRocaPage() {
       </header>
 
       <section id="inicio" className="sal-hero" aria-labelledby="sal-title">
+        <SalScene />
         <div className="sal-hero__text">
+          <p className="sal-hero__kicker">Arrocería en el puerto de Alicante</p>
           <h1 id="sal-title" className="sal-hero__title">
             Sal de Roca
           </h1>
-          <p className="sal-hero__lead">Arroces a la leña junto al puerto. Seco, meloso o caldoso, y siempre al punto.</p>
-          <p className="sal-hero__hours">De martes a domingo, comidas de 13:30 a 16:00. Viernes y sábado, también cenas.</p>
+          <p className="sal-hero__lead">Arroces a la leña frente al mar. Seco, meloso o caldoso, y siempre al punto.</p>
+          <p className="sal-hero__today" aria-live="polite">
+            <span className="sal-hero__today-dot" aria-hidden="true" />
+            {todayRice === null
+              ? 'Cada día, un arroz distinto'
+              : todayRice.rice
+                ? `Hoy, ${todayRice.day.toLowerCase()}: ${todayRice.rice.toLowerCase()}`
+                : 'Hoy lunes descansamos. Mañana, arroz con costra'}
+          </p>
           <div className="sal-hero__actions">
             <a className="sal-btn sal-btn--gold" href="#reservar">
               Reservar mesa
@@ -172,8 +181,23 @@ export function SalDeRocaPage() {
           </div>
         </div>
         <div className="sal-hero__pan">
+          <SalSteam />
           <Paellera />
         </div>
+        <dl className="sal-hero__facts">
+          <div>
+            <dt>Comidas</dt>
+            <dd>De martes a domingo, de 13:30 a 16:00</dd>
+          </div>
+          <div>
+            <dt>Cenas</dt>
+            <dd>Viernes y sábado, de 20:30 a 23:00</dd>
+          </div>
+          <div>
+            <dt>Reservas</dt>
+            <dd>En la web, con respuesta por WhatsApp</dd>
+          </div>
+        </dl>
       </section>
 
       <div className="sal-tiles" aria-hidden="true" />

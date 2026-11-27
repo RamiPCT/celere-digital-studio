@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ConceptBar, ConceptFooter, euro } from './ConceptFrame'
 
 // Concepto: barbería inventada. Barberos, precios y horarios son de ejemplo.
@@ -30,6 +30,24 @@ function isBusy(barber: BarberId, day: string, slot: string) {
   const s = (day === 'Sábado' ? SLOTS_SAT : SLOTS_WEEK).indexOf(slot)
   const v = (b * 7 + d * 5 + s * 3) % 10
   return barber === 'cualquiera' ? v === 0 : v < 4
+}
+
+/** Primer hueco libre a partir de ahora (lunes = 0). Solo se calcula en el navegador. */
+function nextFree(now: Date) {
+  const minutes = now.getHours() * 60 + now.getMinutes()
+  const today = (now.getDay() + 6) % 7 // lunes = 0, domingo = 6
+  for (let add = 0; add < 8; add++) {
+    const idx = (today + add) % 7
+    if (idx === 6) continue // domingo cerrado
+    const day = DAYS[idx]
+    for (const slot of day === 'Sábado' ? SLOTS_SAT : SLOTS_WEEK) {
+      const [h, m] = slot.split(':').map(Number)
+      if (add === 0 && h * 60 + m <= minutes + 15) continue
+      const free = BARBERS.find((b) => !isBusy(b.id, day, slot))
+      if (free) return { day, slot, barber: free, when: add === 0 ? 'hoy' : add === 1 ? 'mañana' : `el ${day.toLowerCase()}` }
+    }
+  }
+  return null
 }
 
 // Ficha de cada estilo: largo por zona, en milímetros (0 = no aplica).
@@ -100,6 +118,19 @@ export function BarberiaNuevePage() {
   const [booked, setBooked] = useState(false)
   const [style, setStyle] = useState<StyleId>('degradado')
   const [stamps, setStamps] = useState(3)
+  const [free, setFree] = useState<ReturnType<typeof nextFree>>(null)
+
+  // La hora solo se conoce en el navegador: el HTML del servidor enseña un texto neutro.
+  useEffect(() => setFree(nextFree(new Date())), [])
+
+  const takeFree = () => {
+    if (!free) return
+    setDay(free.day)
+    setBarber(free.barber.id)
+    setSlot(free.slot)
+    setBooked(false)
+    document.getElementById('cita')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   const chosen = SERVICES.find((s) => s.id === service)!
   const slots = day === 'Sábado' ? SLOTS_SAT : SLOTS_WEEK
@@ -142,16 +173,6 @@ export function BarberiaNuevePage() {
       </header>
 
       <section id="inicio" className="nueve-hero" aria-labelledby="nueve-title">
-        <div className="nueve-hero__mark" aria-hidden="true">
-          <span className="nueve-hero__nine">9</span>
-          <span className="nueve-pole">
-            <span className="nueve-pole__cap" />
-            <span className="nueve-pole__glass">
-              <span className="nueve-pole__stripes" />
-            </span>
-            <span className="nueve-pole__cap" />
-          </span>
-        </div>
         <div className="nueve-hero__text">
           <p className="nueve-hero__since">Barbería de barrio en el centro de Alicante</p>
           <h1 id="nueve-title">Barbería Nueve</h1>
@@ -165,6 +186,71 @@ export function BarberiaNuevePage() {
             </a>
           </div>
           <p className="nueve-hero__hours">Lunes a viernes, de 10:00 a 20:00. Sábados, de 9:00 a 14:00.</p>
+        </div>
+
+        <div className="nueve-hero__scene">
+          <div className="nueve-lamp" aria-hidden="true" />
+          <div className="nueve-mirror" aria-hidden="true">
+            <div className="nueve-mirror__glass">
+              <span className="nueve-mirror__nine">9</span>
+              <span className="nueve-mirror__sweep" />
+            </div>
+          </div>
+          <span className="nueve-pole nueve-pole--wall" aria-hidden="true">
+            <span className="nueve-pole__cap" />
+            <span className="nueve-pole__glass">
+              <span className="nueve-pole__stripes" />
+            </span>
+            <span className="nueve-pole__cap" />
+          </span>
+          <svg className="nueve-counter" viewBox="0 0 420 70" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="nueve-tool" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#f3e1ad" />
+                <stop offset="0.5" stopColor="#c9a35f" />
+                <stop offset="1" stopColor="#8c6a33" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="40" width="420" height="14" rx="3" fill="#ebe7e0" />
+            <rect x="0" y="54" width="420" height="10" fill="#b9ab9c" />
+            {/* Tijeras */}
+            <g transform="translate(70 22) rotate(-8)" fill="none" stroke="url(#nueve-tool)" strokeWidth="3.5">
+              <circle cx="0" cy="10" r="7" />
+              <circle cx="0" cy="-6" r="7" />
+              <path d="M6 7 L62 -6 M6 -3 L62 4" strokeLinecap="round" />
+            </g>
+            {/* Peine */}
+            <g transform="translate(170 26)">
+              <rect x="0" y="0" width="80" height="6" rx="2" fill="#1e1611" />
+              {Array.from({ length: 16 }, (_, i) => (
+                <rect key={i} x={3 + i * 4.7} y="6" width="2" height="8" fill="#1e1611" />
+              ))}
+            </g>
+            {/* Navaja */}
+            <g transform="translate(290 30) rotate(-4)">
+              <rect x="0" y="0" width="58" height="7" rx="3" fill="url(#nueve-tool)" />
+              <path d="M58 1 L96 0 L100 6 L58 7Z" fill="#dfe3e8" />
+            </g>
+          </svg>
+          <div className="nueve-next" aria-live="polite">
+            <p className="nueve-next__label">
+              <span className="nueve-next__dot" aria-hidden="true" />
+              Próximo hueco libre
+            </p>
+            {free ? (
+              <>
+                <p className="nueve-next__when">
+                  {free.when.charAt(0).toUpperCase() + free.when.slice(1)}, a las {free.slot}
+                </p>
+                <p className="nueve-next__who">Con {free.barber.name}, {free.barber.craft.toLowerCase()}</p>
+                <button type="button" className="nueve-next__btn" onClick={takeFree}>
+                  Reservar ese hueco
+                </button>
+              </>
+            ) : (
+              <p className="nueve-next__when">Mirando la agenda…</p>
+            )}
+          </div>
         </div>
         <div className="nueve-hero__floor" aria-hidden="true" />
       </section>

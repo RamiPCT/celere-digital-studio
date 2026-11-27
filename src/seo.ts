@@ -8,7 +8,7 @@ export const routes: Route[] = [
     path: '/',
     title: 'Célere | Diseño y desarrollo web en Alicante',
     description:
-      'Estudio de diseño y desarrollo web en Alicante: webs a medida, rápidas y con reservas para restaurantes, barberías y comercios. Desde 690 € + IVA.',
+      'Estudio de diseño y desarrollo web en Alicante: webs a medida, rápidas y con reservas para restaurantes, barberías y comercios. Desde 350 € + IVA.',
   },
   {
     path: '/trabajo/sal-de-roca',

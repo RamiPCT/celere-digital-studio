@@ -14,7 +14,7 @@ export const services: Service[] = [
   {
     name: 'Webs para negocios',
     text: 'Una web a medida, pensada primero para el móvil, que explica qué haces, dónde estás y cómo contactarte. Con textos revisados, SEO local y tu ficha de Google al día.',
-    from: 'Desde 690 €',
+    from: 'Desde 350 €',
   },
   {
     name: 'Reservas y pedidos',
@@ -29,7 +29,68 @@ export const services: Service[] = [
 ]
 
 export const servicesExtra =
-  'Para negocios que empiezan también diseñamos el logotipo y un kit básico de marca (desde 490 €), damos de alta y optimizamos la ficha de Google, y rediseñamos webs que ya existen. Las tiendas online grandes y la gestión de redes sociales llegarán más adelante: si las necesitas ya, te orientamos.'
+  'Para negocios que empiezan también diseñamos el logotipo y un kit básico de marca (desde 490 €) y rediseñamos webs que ya existen. Las tiendas online grandes llegarán más adelante: si necesitas una ya, te orientamos.'
+
+/**
+ * Marketing. Precios de partida propuestos: revisadlos antes de publicar.
+ * stage = el momento del cliente que cubre cada servicio (va en orden: primero te encuentran, luego te eligen, luego vuelven).
+ */
+export type MarketingService = { stage: string; name: string; text: string; includes: string[]; from: string; note?: string }
+
+export const marketing = {
+  title: 'Marketing para que la web no se quede sola',
+  lead:
+    'Una web bonita que nadie visita no reserva mesas. Llevamos gente hasta ella desde Google, Instagram y anuncios, y cada mes te enseñamos qué ha traído cada cosa.',
+  services: [
+    {
+      stage: 'Te encuentran',
+      name: 'Google y SEO local',
+      text: 'Para salir cuando alguien busca lo tuyo cerca: «arrocería en Alicante», «barbería abierta hoy».',
+      includes: [
+        'Ficha de Google completa: horarios, fotos, categorías y enlaces',
+        'Las búsquedas reales de tu zona, aplicadas a la web',
+        'Respuestas a reseñas y publicaciones en la ficha',
+      ],
+      from: 'Desde 150 €',
+      note: 'Puesta a punto, pago único',
+    },
+    {
+      stage: 'Te eligen',
+      name: 'Redes sociales',
+      text: 'Un Instagram que se parece a tu negocio y se mueve todas las semanas, sin que tengas que pensar qué subir.',
+      includes: [
+        'Plan de contenido y calendario cada mes',
+        '8 publicaciones o Reels diseñados con tu marca',
+        'Textos listos; tú apruebas antes de que salga nada',
+      ],
+      from: 'Desde 190 €/mes',
+      note: 'Sin permanencia',
+    },
+    {
+      stage: 'Vuelven y reservan',
+      name: 'Anuncios en Instagram, Facebook y Google',
+      text: 'Campañas para conseguir reservas, citas o mensajes, con un presupuesto que decides tú.',
+      includes: [
+        'Campaña montada y medida desde el primer día',
+        'Ajustes semanales según lo que funciona',
+        'Informe con lo que ha costado cada contacto',
+      ],
+      from: 'Desde 150 €/mes',
+      note: 'El dinero de los anuncios lo pagas tú directamente a la plataforma',
+    },
+  ] as MarketingService[],
+  report: {
+    title: 'Lo que verás cada mes',
+    items: [
+      'Llamadas y mensajes de WhatsApp',
+      'Reservas, citas o pedidos desde la web',
+      'Visitas desde Google, Instagram y anuncios',
+      'Cuánto ha costado cada contacto',
+    ],
+  },
+  promise:
+    'No prometemos seguidores ni ventas garantizadas: nadie honesto puede. Sí te prometemos claridad: qué hemos hecho, cuánto ha costado y qué ha traído.',
+}
 
 export type Step = { title: string; text: string; when: string }
 
@@ -70,7 +131,7 @@ export const plans: Plan[] = [
     forWhom: 'Para empezar con buen pie.',
     includes: ['Una página a medida', 'WhatsApp, mapa y horarios', 'SEO local básico', 'Ficha de Google revisada'],
     time: '2 a 3 semanas',
-    price: 690,
+    price: 350,
   },
   {
     name: 'Web de negocio',
@@ -141,7 +202,7 @@ export const team: { role: string; name: string | null; text: string }[] = [
 export const faqs: { q: string; a: string }[] = [
   {
     q: '¿Cuánto cuesta una web?',
-    a: 'Depende de lo que necesites, pero publicamos los precios de partida: 690 € una web de una página, 1.290 € una web de negocio y 1.890 € una web con reservas o pedidos, sin IVA. Antes de empezar te damos un precio cerrado por escrito.',
+    a: 'Depende de lo que necesites, pero publicamos los precios de partida: 350 € una web de una página, 1.290 € una web de negocio y 1.890 € una web con reservas o pedidos, sin IVA. Antes de empezar te damos un precio cerrado por escrito.',
   },
   {
     q: '¿Cuánto tardáis?',
@@ -168,8 +229,12 @@ export const faqs: { q: string; a: string }[] = [
     a: 'No. Es un pago mensual y puedes darte de baja cuando quieras avisando con un mes de antelación.',
   },
   {
-    q: '¿Hacéis tiendas online y redes sociales?',
-    a: 'Hacemos catálogos y pedidos sencillos, por WhatsApp o con recogida en tienda. Las tiendas online grandes y la gestión de redes sociales las incorporaremos más adelante; si las necesitas ya, te orientamos.',
+    q: '¿Lleváis también las redes y los anuncios?',
+    a: 'Sí. Llevamos Instagram, la ficha de Google y campañas en Instagram, Facebook y Google. El dinero de los anuncios lo pagas tú directamente a la plataforma, y cada mes te enseñamos qué ha traído. No garantizamos ventas, pero sí que sabrás en qué se ha ido cada euro.',
+  },
+  {
+    q: '¿Hacéis tiendas online?',
+    a: 'Hacemos catálogos y pedidos sencillos, por WhatsApp o con recogida en tienda. Las tiendas online grandes las incorporaremos más adelante; si necesitas una ya, te orientamos.',
   },
 ]
 
@@ -178,5 +243,6 @@ export const needs = [
   'Mejorar la web que ya tengo',
   'Reservas, citas o pedidos',
   'Logotipo e identidad',
+  'Redes sociales o anuncios',
   'Todavía no lo sé',
 ]

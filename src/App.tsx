@@ -3,7 +3,7 @@ import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Work } from './components/Work'
-import { Faq, Pricing, Process, Services, Studio } from './components/Sections'
+import { Faq, Marketing, Pricing, Process, Services, Studio } from './components/Sections'
 import { Contact } from './components/Contact'
 import { MobileBar } from './components/MobileBar'
 import { LegalPage, isLegalPath } from './pages/Legal'
@@ -30,6 +30,7 @@ function Home() {
       <Hero />
       <Work />
       <Services />
+      <Marketing />
       <Process />
       <Pricing />
       <Studio />

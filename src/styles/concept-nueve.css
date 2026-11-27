@@ -140,48 +140,146 @@
   }
 }
 
-/* Portada */
+/* Portada: el espejo de la barbería */
 .nueve-hero {
   position: relative;
+  isolation: isolate;
   display: grid;
-  gap: 1.5rem;
+  gap: 3rem;
+  min-height: calc(100svh - 6.6rem);
   overflow: hidden;
-  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(8rem, 14vw, 11rem);
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(7rem, 12vw, 9rem);
   background:
-    radial-gradient(ellipse 50% 60% at 22% 40%, rgba(201, 163, 95, 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 72% 10%, rgba(234, 211, 155, 0.22), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 84px),
     repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px),
-    linear-gradient(180deg, #2a1e17 0%, #1e1611 100%);
+    linear-gradient(180deg, #2c2119 0%, #1e1611 100%);
   color: var(--porcelana);
 }
 
-.nueve-hero__mark {
+.nueve-hero__text {
   position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  z-index: 2;
+  align-self: center;
 }
 
-.nueve-hero__nine {
+.nueve-hero__since {
+  color: var(--laton-claro);
+  font-size: 0.95rem;
+}
+
+.nueve-hero h1 {
+  margin-top: 0.5rem;
+  font-family: var(--cond);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: clamp(3.2rem, 1.6rem + 6vw, 7.5rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.nueve-hero__lead {
+  max-width: 32ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.45;
+  color: #e3dbd1;
+}
+
+.nueve-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.nueve-hero__hours {
+  margin-top: 1.5rem;
+  color: #b9ab9c;
+  font-size: 0.95rem;
+}
+
+/* Escena: lámpara, espejo, poste, encimera y tarjeta */
+.nueve-hero__scene {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  width: min(88%, 30rem);
+  justify-self: center;
+  padding-top: 2.5rem;
+}
+
+.nueve-lamp {
+  position: absolute;
+  left: 38%;
+  top: -0.5rem;
+  width: 4.5rem;
+  height: 1.6rem;
+  border-radius: 0 0 4.5rem 4.5rem;
+  background: var(--brass);
+  translate: -50% 0;
+  box-shadow: 0 1.2rem 5rem 2.5rem rgba(255, 220, 150, 0.22);
+}
+
+.nueve-mirror {
+  position: relative;
+  aspect-ratio: 3 / 4.2;
+  padding: clamp(0.7rem, 1.6vw, 1.1rem);
+  border-radius: 999px 999px 10px 10px;
+  background: var(--brass);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 30px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+.nueve-mirror__glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px 999px 4px 4px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(255, 240, 210, 0.18), transparent 70%),
+    linear-gradient(165deg, #4a3a2e 0%, #241a14 55%, #15100c 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.nueve-mirror__nine {
   font-family: var(--cond);
   font-weight: 700;
-  font-size: clamp(12rem, 8rem + 22vw, 30rem);
-  line-height: 0.78;
+  font-size: clamp(11rem, 6rem + 18vw, 21rem);
+  line-height: 0.8;
   letter-spacing: -0.04em;
   background: var(--brass);
-  background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+  translate: 0 6%;
   user-select: none;
+}
+
+.nueve-mirror__sweep {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.16) 47%, rgba(255, 255, 255, 0.04) 52%, transparent 58%);
+  translate: -60% 0;
+}
+
+.nueve-pole--wall {
+  margin-bottom: 2.6rem;
 }
 
 .nueve-pole {
   display: grid;
   justify-items: center;
-  width: clamp(2.1rem, 1.6rem + 1.4vw, 3rem);
-  margin-bottom: 0.6rem;
+  width: clamp(1.9rem, 1.5rem + 1.2vw, 2.7rem);
 }
 
 .nueve-pole__cap {
@@ -214,62 +312,81 @@
   );
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .nueve-pole__stripes {
-    animation: nueve-pole 2.8s linear infinite;
-  }
+.nueve-counter {
+  grid-column: 1 / -1;
+  width: calc(100% + 2rem);
+  margin: -0.4rem -1rem 0;
+  height: auto;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5));
 }
 
-@keyframes nueve-pole {
-  to {
-    transform: translateY(71.07px);
-  }
+.nueve-next {
+  position: absolute;
+  left: -0.75rem;
+  bottom: 22%;
+  display: grid;
+  gap: 0.2rem;
+  width: min(15.5rem, 70%);
+  padding: 1rem 1.1rem 1.1rem;
+  border-top: 4px solid var(--laton);
+  border-radius: 6px;
+  background: var(--porcelana);
+  color: var(--tinta);
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.7);
 }
 
-.nueve-hero__text {
-  position: relative;
-  z-index: 1;
-}
-
-.nueve-hero__since {
-  color: var(--laton-claro);
-  font-size: 0.95rem;
-}
-
-.nueve-hero h1 {
-  margin-top: 0.5rem;
-  font-family: var(--cond);
-  font-stretch: 75%;
-  font-weight: 700;
-  font-size: clamp(3rem, 1.6rem + 5.5vw, 6.5rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-}
-
-.nueve-hero__lead {
-  max-width: 34ch;
-  margin-top: 1.25rem;
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
-  line-height: 1.45;
-  color: #e3dbd1;
-}
-
-.nueve-hero__actions {
+.nueve-next__label {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
-.nueve-hero__hours {
-  margin-top: 1.5rem;
-  color: #b9ab9c;
+.nueve-next__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #3f9b5a;
+  box-shadow: 0 0 0 0 rgba(63, 155, 90, 0.5);
+}
+
+.nueve-next__when {
+  font-family: var(--cond);
+  font-stretch: 80%;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.nueve-next__who {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.nueve-next__btn {
+  justify-self: start;
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--nogal);
+  color: var(--laton-claro);
+  font-family: var(--cond);
+  font-weight: 700;
   font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.nueve-next__btn:hover {
+  background: var(--nogal-3);
 }
 
 .nueve-hero__floor {
   position: absolute;
+  z-index: 0;
   left: -20%;
   right: -20%;
   bottom: -2px;
@@ -282,12 +399,60 @@
   opacity: 0.9;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .nueve-pole__stripes {
+    animation: nueve-pole 2.8s linear infinite;
+  }
+
+  .nueve-mirror__sweep {
+    animation: nueve-sweep 7s ease-in-out 1s infinite;
+  }
+
+  .nueve-next__dot {
+    animation: nueve-dot 2s ease-out infinite;
+  }
+}
+
+@keyframes nueve-pole {
+  to {
+    transform: translateY(71.07px);
+  }
+}
+
+@keyframes nueve-sweep {
+  0%,
+  55% {
+    translate: -60% 0;
+  }
+  100% {
+    translate: 60% 0;
+  }
+}
+
+@keyframes nueve-dot {
+  70% {
+    box-shadow: 0 0 0 8px rgba(63, 155, 90, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(63, 155, 90, 0);
+  }
+}
+
 @media (min-width: 56rem) {
   .nueve-hero {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
-    min-height: min(46rem, calc(100vh - 7rem));
+    padding-bottom: clamp(5rem, 8vw, 7rem);
+  }
+
+  .nueve-hero__scene {
+    width: min(100%, 31rem);
+    justify-self: end;
+  }
+
+  .nueve-next {
+    left: -4.5rem;
   }
 }
 
