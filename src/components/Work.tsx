@@ -6,6 +6,7 @@ import { Lumbre } from './concepts/Lumbre'
 import { EsteSitio } from './concepts/EsteSitio'
 import { MunecosGame } from './game/MunecosGame'
 import { track } from '../lib/track'
+import { Phone } from './Phone'
 
 const DEMOS: Record<ProjectId, ComponentType> = {
   sal: SalDeRoca,
@@ -81,20 +82,24 @@ export function Work() {
           </div>
 
           <div className="work__panel" role="tabpanel" id="panel-proyecto" aria-labelledby={`tab-${active}`}>
-            <div className={isSite ? 'device device--browser' : 'device device--phone'}>
-              {isSite ? (
+            {isSite ? (
+              <div className="device device--browser">
                 <div className="device__bar" aria-hidden="true">
                   <span />
                   <span />
                   <span />
                 </div>
-              ) : (
-                <div className="device__notch" aria-hidden="true" />
-              )}
-              <div className="device__screen" key={active}>
-                <Demo />
+                <div className="device__screen" key={active}>
+                  <Demo />
+                </div>
               </div>
-            </div>
+            ) : (
+              <Phone>
+                <div className="device__screen" key={active}>
+                  <Demo />
+                </div>
+              </Phone>
+            )}
             <div className="work__info">
               <p className={`work__kind work__kind--${project.kind}`}>{kindLabel[project.kind]}</p>
               <h3 className="work__name">{project.name}</h3>
