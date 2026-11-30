@@ -6,6 +6,8 @@ import { Work } from './components/Work'
 import { Faq, Marketing, Pricing, Process, Services, Studio } from './components/Sections'
 import { Contact } from './components/Contact'
 import { MobileBar } from './components/MobileBar'
+import { Marquee } from './components/fx/Marquee'
+import { useHomeMotion } from './components/fx/Motion'
 import { LegalPage, isLegalPath } from './pages/Legal'
 import { MunecosPage } from './pages/MunecosPage'
 import { SalDeRocaPage } from './pages/concepts/SalDeRocaPage'
@@ -25,11 +27,13 @@ export function normalizePath(path: string): string {
 }
 
 function Home() {
+  useHomeMotion()
   return (
     <>
       <Hero />
       <Work />
       <Services />
+      <Marquee />
       <Marketing />
       <Process />
       <Pricing />

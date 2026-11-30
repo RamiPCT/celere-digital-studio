@@ -14,7 +14,7 @@ export const services: Service[] = [
   {
     name: 'Webs para negocios',
     text: 'Una web a medida, pensada primero para el móvil, que explica qué haces, dónde estás y cómo contactarte. Con textos revisados, SEO local y tu ficha de Google al día.',
-    from: 'Desde 350 €',
+    from: 'Desde 250 €',
   },
   {
     name: 'Reservas y pedidos',
@@ -131,7 +131,7 @@ export const plans: Plan[] = [
     forWhom: 'Para empezar con buen pie.',
     includes: ['Una página a medida', 'WhatsApp, mapa y horarios', 'SEO local básico', 'Ficha de Google revisada'],
     time: '2 a 3 semanas',
-    price: 350,
+    price: 250,
   },
   {
     name: 'Web de negocio',
@@ -179,6 +179,7 @@ export const launchOffer = {
 
 export const commitments = [
   'Hablas siempre con quien diseña o programa tu web.',
+  'Si estás en la zona de Alicante, vamos a tu local a conocer cómo trabajas.',
   'Precio cerrado y calendario por escrito antes de empezar.',
   'El dominio, los accesos y el contenido son tuyos.',
   'Antes de publicar, te enseñamos la velocidad de tu web medida con PageSpeed.',
@@ -202,7 +203,7 @@ export const team: { role: string; name: string | null; text: string }[] = [
 export const faqs: { q: string; a: string }[] = [
   {
     q: '¿Cuánto cuesta una web?',
-    a: 'Depende de lo que necesites, pero publicamos los precios de partida: 350 € una web de una página, 1.290 € una web de negocio y 1.890 € una web con reservas o pedidos, sin IVA. Antes de empezar te damos un precio cerrado por escrito.',
+    a: 'Depende de lo que necesites, pero publicamos los precios de partida: 250 € una web de una página, 1.290 € una web de negocio y 1.890 € una web con reservas o pedidos, sin IVA. Antes de empezar te damos un precio cerrado por escrito.',
   },
   {
     q: '¿Cuánto tardáis?',

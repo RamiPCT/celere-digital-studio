@@ -1,0 +1,306 @@
+/* Capa de movimiento de la portada (components/fx). Solo se activa con las clases que pone el JS;
+   sin JS o con «reducir movimiento» no cambia nada. */
+
+:root {
+  --neon: #8ef6ff; /* brillo frío, el reflejo del cromado */
+}
+
+/* ---------- Partículas de la portada ---------- */
+.hero__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Con WebGL activo, las partículas sustituyen al anillo dibujado. */
+.hero--gl .hero__orbit svg {
+  visibility: hidden;
+}
+
+.hero--gl .hero__entry {
+  animation: fx-fade 1.2s 1.6s both var(--ease);
+}
+
+/* Un velo de luz fría detrás de la C */
+.hero--gl::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 10%;
+  right: -10%;
+  width: 70vw;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(142, 246, 255, 0.09), transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes fx-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+/* Entrada orquestada del titular de portada */
+.fx .hero__title,
+.fx .hero__aside {
+  animation: fx-rise 1.1s var(--ease) both;
+}
+
+.fx .hero__aside {
+  animation-delay: 0.35s;
+}
+
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    filter: blur(6px);
+  }
+}
+
+/* ---------- Grano de película ---------- */
+.fx body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fx-grain 0.9s steps(4) infinite;
+}
+
+@keyframes fx-grain {
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -4%);
+  }
+  75% {
+    transform: translate(-1%, 3%);
+  }
+}
+
+/* ---------- Títulos que se revelan por palabras ---------- */
+.fx-split .fx-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.fx-split .fx-word > span {
+  display: inline-block;
+  transform: translateY(105%) rotate(4deg);
+  transform-origin: 0 100%;
+  transition: transform 0.9s var(--ease);
+}
+
+.fx-split.is-in .fx-word > span {
+  transform: none;
+}
+
+/* ---------- Scroll suave ---------- */
+html.fx-smooth {
+  scroll-behavior: auto;
+}
+
+/* ---------- Proceso en horizontal (escritorio) ---------- */
+.process--h {
+  padding-block: 0;
+  height: calc(100vh + var(--pin-h, 0px));
+}
+
+.process--h .process__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.process--h .process__sticky > .wrap {
+  width: 100%;
+}
+
+.process--h .process__steps {
+  display: flex;
+  gap: 0;
+  overflow: visible;
+  will-change: transform;
+}
+
+.process--h .process__step {
+  flex: 0 0 min(36rem, 42vw);
+  padding: 2rem 4rem 0 0;
+  border-top: 1px solid var(--ink);
+}
+
+.process--h .process__num {
+  font-size: clamp(8rem, 4rem + 10vw, 15rem);
+  -webkit-text-stroke: 1.5px var(--ink);
+  color: transparent;
+  margin-bottom: 1.5rem;
+}
+
+/* Barra de avance del recorrido */
+.process--h .process__sticky::after {
+  content: '';
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ink) 0 calc(var(--pin-p, 0) * 100%), var(--line-paper) 0);
+}
+
+/* ---------- Banda de texto ---------- */
+.marquee {
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--corona);
+  border-block: 1px solid var(--line-ink);
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee__word {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3rem, 1.5rem + 7vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.marquee__word:nth-of-type(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--silver);
+}
+
+.marquee__ring {
+  flex: none;
+  width: clamp(2.25rem, 1rem + 4vw, 5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.marquee__ring path {
+  fill: none;
+  stroke: var(--silver);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.marquee__ring circle {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px var(--neon));
+}
+
+/* ---------- Cursor propio ---------- */
+.fx-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.fx-cursor-visible .fx-cursor {
+  opacity: 1;
+}
+
+.fx-cursor--dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+.fx-cursor--ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  mix-blend-mode: difference;
+}
+
+.fx-cursor--ring::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  transition: transform 0.35s var(--ease), background-color 0.35s;
+}
+
+.fx-cursor--ring {
+  transition: opacity 0.3s, width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease);
+}
+
+.fx-cursor--ring.is-hot {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: #fff;
+  box-shadow: 0 0 24px var(--neon);
+}
+
+.fx-cursor--ring.is-down {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+}
+
+.fx-cursor-text .fx-cursor {
+  opacity: 0;
+}
+
+html.fx-cursor-on,
+html.fx-cursor-on a,
+html.fx-cursor-on button,
+html.fx-cursor-on summary,
+html.fx-cursor-on label {
+  cursor: none;
+}
+
+html.fx-cursor-on input,
+html.fx-cursor-on textarea,
+html.fx-cursor-on select {
+  cursor: auto;
+}
+
+/* Botones magnéticos: vuelven a su sitio con suavidad */
+.fx-cursor-on .btn,
+.fx-cursor-on .site-header__cta {
+  transition: transform 0.35s var(--ease), background-color 0.2s, color 0.2s, box-shadow 0.3s;
+}
+
+.fx-cursor-on .btn:hover {
+  box-shadow: 0 0 0 1px rgba(142, 246, 255, 0.35), 0 0 32px rgba(142, 246, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx body::after,
+  .fx .hero__title,
+  .fx .hero__aside {
+    animation: none;
+  }
+}

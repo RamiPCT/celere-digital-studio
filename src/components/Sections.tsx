@@ -101,6 +101,7 @@ export function Marketing() {
 export function Process() {
   return (
     <section id="proceso" className="section section--paper process" aria-labelledby="proceso-title">
+      <div className="process__sticky">
       <div className="wrap">
         <div className="section-head">
           <h2 id="proceso-title" className="section-title">
@@ -122,6 +123,7 @@ export function Process() {
             </li>
           ))}
         </ol>
+      </div>
       </div>
     </section>
   )
@@ -196,7 +198,8 @@ export function Studio() {
           </h2>
           <p className="section-lead">
             Un estudio pequeño a propósito. Una persona se ocupa del diseño, la marca y la comunicación; la otra, del
-            código, la velocidad y de que todo funcione. Por eso hablas siempre con quien hace tu web.
+            código, la velocidad y de que todo funcione. Somos de Alicante y nos gusta ir a tu local: ver cómo trabajas
+            antes de diseñar nada. Por eso hablas siempre con quien hace tu web.
           </p>
         </div>
         <ul className="studio__team">

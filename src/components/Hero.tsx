@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { hero } from '../content/home'
 import { LoadTime } from './LoadTime'
 import { track } from '../lib/track'
+import { ParticleField } from './fx/ParticleField'
 
 // Geometría del anillo en un lienzo de 1000 × 1000: la misma apertura que la C del logo.
 const C = 500
@@ -19,6 +20,7 @@ const start = point(START_DEG)
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const dotRef = useRef<SVGGElement>(null)
+  const orbitRef = useRef<HTMLDivElement>(null)
 
   // El destello sigue al puntero alrededor de la órbita (solo con ratón y sin movimiento reducido).
   useEffect(() => {
@@ -81,7 +83,8 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero__orbit">
+      <ParticleField orbitRef={orbitRef} />
+      <div className="hero__orbit" ref={orbitRef}>
         <svg viewBox="0 0 1000 1000" focusable="false" aria-hidden="true">
           <defs>
             {/* Cromado del logo: franjas de luz y sombra sobre metal. */}
