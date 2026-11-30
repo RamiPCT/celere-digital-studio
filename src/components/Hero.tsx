@@ -120,7 +120,6 @@ export function Hero() {
           <span className="hero__word" lang="es">
             cé·le·re
           </span>
-          <em>adj.</em>
           <span>Rápido, pronto.</span>
         </p>
       </div>
