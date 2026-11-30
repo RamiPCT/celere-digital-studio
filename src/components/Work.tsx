@@ -7,6 +7,7 @@ import { EsteSitio } from './concepts/EsteSitio'
 import { MunecosGame } from './game/MunecosGame'
 import { track } from '../lib/track'
 import { Phone } from './Phone'
+import { WorkIcon } from './WorkIcon'
 
 const DEMOS: Record<ProjectId, ComponentType> = {
   sal: SalDeRoca,
@@ -72,11 +73,16 @@ export function Work() {
                 aria-controls="panel-proyecto"
                 aria-selected={active === p.id}
                 tabIndex={active === p.id ? 0 : -1}
-                className="work__tab"
+                className={`work__tab work__tab--${p.id}`}
                 onClick={() => select(p.id)}
               >
-                <span className="work__tab-name">{p.name}</span>
-                <span className="work__tab-sector">{p.sector}</span>
+                <span className="work__app">
+                  <WorkIcon id={p.id} />
+                </span>
+                <span className="work__tab-text">
+                  <span className="work__tab-name">{p.name}</span>
+                  <span className="work__tab-sector">{p.sector}</span>
+                </span>
               </button>
             ))}
           </div>

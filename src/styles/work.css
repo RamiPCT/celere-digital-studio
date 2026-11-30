@@ -19,23 +19,126 @@
   display: none;
 }
 
+/* ---------- Botones de proyecto: iconos de app ---------- */
 .work__tab {
+  --app-bg: #16181b;
+  --app-fg: #e8ebee;
+  --app-accent: var(--neon);
+  position: relative;
   flex: 0 0 auto;
-  display: grid;
-  gap: 0.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   min-height: 3rem;
-  padding: 0.6rem 1.15rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
   border: 1px solid var(--line-ink);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
   color: var(--silver);
   text-align: left;
+  overflow: hidden;
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    transform 0.2s var(--ease);
 }
 
-.work__tab[aria-selected='true'] {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+.work__tab:active {
+  transform: scale(0.96);
+}
+
+.work__tab--sal {
+  --app-bg: #0f2a3d;
+  --app-fg: #f4ead8;
+  --app-accent: #e8b04b;
+}
+
+.work__tab--nueve {
+  --app-bg: #16302a;
+  --app-fg: #f1ead8;
+  --app-accent: #d8b470;
+}
+
+.work__tab--lumbre {
+  --app-bg: #efe9e1;
+  --app-fg: #2b2724;
+  --app-accent: #3550b0;
+}
+
+.work__tab--munecos {
+  --app-bg: #0b0b0c;
+  --app-fg: #f2f2f2;
+  --app-accent: #f5c043;
+}
+
+.work__tab--sitio {
+  --app-bg: #000;
+  --app-fg: #e9ecef;
+  --app-accent: var(--neon);
+}
+
+/* El icono, como en la pantalla de inicio de un móvil */
+.work__app {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+.work__app svg {
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+}
+
+.work__app .wi-line,
+.work__app .wi-steam,
+.work__app .wi-ring,
+.work__app .wi-groove {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.work__app .wi-fill {
+  fill: var(--app-accent);
+}
+
+.work__app .wi-eye {
+  fill: var(--app-accent);
+}
+
+.work__app .wi-steam {
+  stroke: var(--app-accent);
+  opacity: 0.55;
+}
+
+.work__app .wi-groove {
+  stroke: var(--app-bg);
+  stroke-width: 1.6;
+}
+
+.work__app .wi-ring {
+  stroke: #cfd4d9;
+  stroke-width: 3.2;
+}
+
+.work__tab-text {
+  display: grid;
+  gap: 0.1rem;
 }
 
 .work__tab-name {
@@ -47,6 +150,166 @@
   font-size: var(--step--1);
   line-height: 1.2;
   opacity: 0.8;
+}
+
+/* Abierto: el icono se levanta y brilla con el color de su web */
+.work__tab[aria-selected='true'] {
+  border-color: color-mix(in srgb, var(--app-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 9%, transparent);
+  color: var(--paper);
+}
+
+.work__tab[aria-selected='true'] .work__app {
+  transform: translateY(-1px) scale(1.06);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 0 0 2px color-mix(in srgb, var(--app-accent) 60%, transparent),
+    0 8px 24px -6px color-mix(in srgb, var(--app-accent) 70%, transparent);
+}
+
+/* Línea de carga: la web se "abre" al pulsar */
+.work__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--app-accent), transparent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.work__tab[aria-selected='true']::after {
+  animation: app-load 0.9s var(--ease) forwards;
+}
+
+@keyframes app-load {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.35;
+  }
+}
+
+/* Cada icono hace lo suyo: en reposo quieto, al pasar el ratón o abierto, en marcha */
+.work__app svg * {
+  animation-play-state: paused;
+}
+
+.work__tab:hover .work__app svg *,
+.work__tab:focus-visible .work__app svg *,
+.work__tab[aria-selected='true'] .work__app svg * {
+  animation-play-state: running;
+}
+
+.wi-steam {
+  animation: wi-steam 1.8s ease-in-out infinite;
+}
+
+.wi-steam--2 {
+  animation-delay: 0.3s;
+}
+
+.wi-steam--3 {
+  animation-delay: 0.6s;
+}
+
+@keyframes wi-steam {
+  0% {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+.wi-blade {
+  transform-origin: 20px 21px;
+  animation: wi-snip-a 1.1s ease-in-out infinite;
+}
+
+.wi-blade--b {
+  animation-name: wi-snip-b;
+}
+
+@keyframes wi-snip-a {
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes wi-snip-b {
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+.wi-pot {
+  transform-origin: 20px 22px;
+  animation: wi-wheel 1.4s linear infinite;
+}
+
+.wi-groove {
+  animation: wi-groove 0.7s linear infinite;
+}
+
+@keyframes wi-wheel {
+  50% {
+    transform: scaleX(0.9);
+  }
+}
+
+@keyframes wi-groove {
+  from {
+    stroke-dasharray: 3 3;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 3 3;
+    stroke-dashoffset: -6;
+  }
+}
+
+.wi-bot {
+  transform-origin: 20px 34px;
+  animation: wi-hop 0.8s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+@keyframes wi-hop {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  15% {
+    transform: translateY(0) scaleY(0.9);
+  }
+  50% {
+    transform: translateY(-5px) scaleY(1.03);
+  }
+}
+
+.wi-orbit {
+  transform-origin: 20px 20px;
+  animation: wi-orbit 2.4s linear infinite;
+}
+
+@keyframes wi-orbit {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .work__panel {
@@ -149,7 +412,8 @@
 
   .work__tab,
   .work__tab[aria-selected='true'] {
-    padding: 1.2rem 0;
+    gap: 1rem;
+    padding: 1rem 0.75rem 1rem 0.5rem;
     border: 0;
     border-bottom: 1px solid var(--line-ink);
     border-radius: 0;
@@ -158,42 +422,34 @@
 
   .work__tab[aria-selected='true'] {
     color: var(--paper);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 10%, transparent), transparent 75%);
   }
 
   .work__tab:hover .work__tab-name {
     color: var(--paper);
   }
 
+  .work__tab:hover .work__app {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+
+  .work__app {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 1.05rem;
+  }
+
   .work__tab-name {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
     font-family: var(--display);
     font-weight: 700;
-    font-size: var(--step-2);
+    font-size: var(--step-1);
     letter-spacing: -0.035em;
     line-height: 1;
+    transition: transform 0.35s var(--ease);
   }
 
-  /* El punto de luz marca el proyecto abierto. */
-  .work__tab-name::before {
-    content: '';
-    flex: none;
-    width: 0.32em;
-    height: 0.32em;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0;
-    transform: scale(0.4);
-    transition:
-      opacity 0.25s var(--ease),
-      transform 0.25s var(--ease);
-  }
-
-  .work__tab[aria-selected='true'] .work__tab-name::before {
-    opacity: 1;
-    transform: none;
-    box-shadow: 0 0 12px #ffffff;
+  .work__tab[aria-selected='true'] .work__tab-name {
+    transform: translateX(0.2rem);
   }
 
   .work__tab-sector {
@@ -408,7 +664,7 @@
   scrollbar-width: none;
   border-radius: 2.25rem;
   background: #ffffff;
-  animation: screen-in 0.35s var(--ease);
+  animation: screen-in 0.55s var(--ease);
 }
 
 .phone__glass .device__screen {
@@ -419,9 +675,16 @@
   display: none;
 }
 
+/* Al cambiar de proyecto, la pantalla se abre como una app */
 @keyframes screen-in {
   from {
     opacity: 0;
+    transform: scale(0.9);
+    filter: blur(6px);
+    clip-path: inset(30% 30% 30% 30% round 2rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
   }
 }
 
