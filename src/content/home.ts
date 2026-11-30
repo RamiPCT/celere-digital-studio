@@ -19,7 +19,7 @@ export const services: Service[] = [
   {
     name: 'Reservas y pedidos',
     text: 'Conectamos la web con WhatsApp, tu agenda o tu sistema de reservas para que reservar o pedir cueste tres toques. Si todavía no usas ninguno, te ayudamos a elegir el que encaja.',
-    from: 'Desde 1.890 €',
+    from: 'Desde 700 €',
   },
   {
     name: 'Cuidado mensual',
@@ -143,7 +143,7 @@ export const plans: Plan[] = [
       'Velocidad comprobada con PageSpeed',
     ],
     time: '3 a 5 semanas',
-    price: 1290,
+    price: 490,
   },
   {
     name: 'Web con reservas o pedidos',
@@ -155,7 +155,7 @@ export const plans: Plan[] = [
       'Formación para tu equipo',
     ],
     time: '4 a 6 semanas',
-    price: 1890,
+    price: 700,
   },
 ]
 
@@ -203,7 +203,7 @@ export const team: { role: string; name: string | null; text: string }[] = [
 export const faqs: { q: string; a: string }[] = [
   {
     q: '¿Cuánto cuesta una web?',
-    a: 'Depende de lo que necesites, pero publicamos los precios de partida: 250 € una web de una página, 1.290 € una web de negocio y 1.890 € una web con reservas o pedidos, sin IVA. Antes de empezar te damos un precio cerrado por escrito.',
+    a: 'Depende de lo que necesites, pero publicamos los precios de partida: 250 € una web de una página, 490 € una web de negocio y 700 € una web con reservas o pedidos, sin IVA. Antes de empezar te damos un precio cerrado por escrito.',
   },
   {
     q: '¿Cuánto tardáis?',
