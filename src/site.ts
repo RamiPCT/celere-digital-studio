@@ -1,7 +1,7 @@
 // Datos del estudio en un solo sitio. Lo que depende del entorno se lee de variables VITE_*.
 const env = import.meta.env
 
-const DEFAULT_URL = 'https://celere-digital-studio.vercel.app'
+const DEFAULT_URL = 'https://celeredigitalstudio.com'
 
 export const site = {
   name: 'Célere',

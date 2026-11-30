@@ -54,5 +54,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "celere-digital-studio.vercel.app"
+        }
+      ],
+      "destination": "https://celeredigitalstudio.com/:path*",
+      "permanent": true
+    }
   ]
 }
