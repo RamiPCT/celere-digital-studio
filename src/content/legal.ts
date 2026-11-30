@@ -1,10 +1,9 @@
-// IMPORTANTE: completad estos datos antes de publicar. Mientras tengan corchetes, la web no está lista
-// para producción (la LSSI obliga a identificar al titular en el aviso legal).
+// Datos del titular para el aviso legal (la LSSI obliga a identificar al titular).
 export const owner = {
-  holder: '[Nombre y apellidos o razón social del titular]',
-  nif: '[NIF o CIF]',
-  address: '[Dirección completa], Alicante',
-  email: '[email de contacto]',
+  holder: 'Ramiro Gonzalez',
+  nif: 'Z3716909E',
+  address: 'Carrer Serra Grossa, 8, Alicante',
+  email: 'celeredigitalstudio@gmail.com',
   registry: '', // Solo si sois sociedad: "Registro Mercantil de Alicante, tomo…, folio…, hoja…"
 }
 

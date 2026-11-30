@@ -10,7 +10,7 @@ export const site = {
   city: 'Alicante',
   region: 'Comunidad Valenciana',
   whatsapp: (env.VITE_WHATSAPP_PHONE || '').replace(/\D/g, ''),
-  email: (env.VITE_CONTACT_EMAIL || '').trim(),
+  email: (env.VITE_CONTACT_EMAIL || 'celeredigitalstudio@gmail.com').trim(),
   instagram: 'https://www.instagram.com/celeredigitalstudio/',
   instagramHandle: '@celeredigitalstudio',
 } as const
