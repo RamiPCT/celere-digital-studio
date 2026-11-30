@@ -52,9 +52,8 @@ export function Work() {
             Conceptos que puedes tocar
           </h2>
           <p className="section-lead">
-            Somos un estudio nuevo y no vamos a enseñarte clientes que no tenemos. Son negocios inventados que hemos
-            diseñado y programado para enseñarte cómo trabajamos, y funcionan: reserva mesa, elige hora o llena la
-            cesta.
+            Negocios de ejemplo que hemos diseñado y programado de principio a fin. Funcionan de verdad: reserva
+            mesa, elige hora o llena la cesta.
           </p>
         </div>
 
