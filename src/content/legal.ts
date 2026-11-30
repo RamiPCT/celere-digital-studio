@@ -2,7 +2,7 @@
 export const owner = {
   holder: 'Ramiro Gonzalez',
   nif: 'Z3716909E',
-  address: 'Carrer Serra Grossa, 8, Alicante',
+  address: 'Carrer Serra Grossa, 8, 03530 La Nucía (Alicante)',
   email: 'celeredigitalstudio@gmail.com',
   registry: '', // Solo si sois sociedad: "Registro Mercantil de Alicante, tomo…, folio…, hoja…"
 }
