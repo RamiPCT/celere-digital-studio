@@ -256,7 +256,6 @@
     0 40px 90px -30px rgba(0, 0, 0, 0.9),
     0 0 0 1px rgba(255, 255, 255, 0.06);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
 }
 
 /* Bisel interior negro entre el metal y el cristal */
@@ -276,6 +275,10 @@
   overflow: hidden;
   background: #ffffff;
   isolation: isolate;
+  /* Safari (iPhone) no recorta con border-radius las capas animadas o con scroll: la máscara lo fuerza */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: linear-gradient(#000, #000);
+  transform: translateZ(0);
 }
 
 /* Botones laterales */
@@ -409,7 +412,7 @@
 }
 
 .phone__glass .device__screen {
-  border-radius: 0;
+  border-radius: inherit;
 }
 
 .device__screen::-webkit-scrollbar {
