@@ -107,6 +107,12 @@ type World = {
   tilt: number
   keyMove: number
   keyCool: number
+  /** Joystick del mando (−1 a 1) para mover el avión. */
+  pad: number
+  /** Mira del mando en el modo salvar. */
+  aim: { x: number; y: number; on: boolean; pulse: number }
+  /** Vibración pendiente para el mando: [fuerte, suave, milisegundos]. */
+  rumble: [number, number, number] | null
 }
 
 export type HuntResult = { score: number; kills: number; thrown: number; bestCombo: number; golds: number }
@@ -116,6 +122,7 @@ const ROUNDS: Record<GameMode, { full: number; compact: number }> = {
   salvar: { full: 45, compact: 30 },
 }
 const roundOf = (mode: GameMode, compact: boolean) => ROUNDS[mode][compact ? 'compact' : 'full']
+const AIM_RADIUS = 30
 const waveLength = (compact: boolean) => (compact ? 10 : 15)
 
 const RANKS: [number, string][] = [
@@ -225,6 +232,9 @@ function makeWorld(w: number, h: number, compact: boolean, mode: GameMode, reduc
     tilt: 0,
     keyMove: 0,
     keyCool: 0,
+    pad: 0,
+    aim: { x: w / 2, y: h * 0.5, on: false, pulse: 0 },
+    rumble: null,
   }
 }
 
@@ -271,6 +281,11 @@ function drop(world: World) {
   return true
 }
 
+/** Pide una vibración al mando (si hay uno); gana la más fuerte del fotograma. */
+function shake(world: World, strong: number, weak: number, ms: number) {
+  if (!world.rumble || world.rumble[0] + world.rumble[1] < strong + weak) world.rumble = [strong, weak, ms]
+}
+
 function pop(world: World, x: number, y: number, text: string, color = '#ffffff', big = false) {
   const m = Math.min(world.w / 2, (big ? 95 : 70) * (world.s / 1.4))
   world.pops.push({ x: clamp(x, m, world.w - m), y, life: 1, text, color, big })
@@ -294,6 +309,7 @@ function damage(world: World, wk: Walker, amount: number) {
       burst(world, wk.x, head + 14 * s, 8, '#e9d5ff', 140 * (s / 1.4))
     }
     sfx.clank()
+    shake(world, 0.15, 0.4, 70)
     return false
   }
   // Derribado
@@ -316,6 +332,7 @@ function damage(world: World, wk: Walker, amount: number) {
   world.rings.push({ x: wk.x, y: world.ground - 16 * s * size, r: 4, max: 60 * s * size, life: 1, color })
   world.shake = Math.max(world.shake, wk.kind === 'gigante' ? 1 : 0.55)
   sfx.hit()
+  shake(world, wk.kind === 'gigante' || wk.kind === 'dorado' ? 0.85 : 0.35, 0.6, wk.kind === 'gigante' ? 220 : 110)
   if (wk.kind === 'dorado') sfx.gold()
   if (world.combo >= 2) sfx.combo(world.combo)
   return true
@@ -329,6 +346,7 @@ function explodeBomb(world: World, x: number) {
   burst(world, x, world.ground - 6 * s, 40, '#fbbf24', 260 * (s / 1.4))
   burst(world, x, world.ground - 6 * s, 24, '#ef4444', 200 * (s / 1.4))
   world.shake = Math.max(world.shake, 1.4)
+  shake(world, 1, 1, 380)
   sfx.boom()
   let any = false
   for (const wk of world.walkers) {
@@ -465,7 +483,7 @@ function stepHunt(world: World, dt: number, playing: boolean, round: number) {
   if (playing) {
     world.t += dt
     const p = world.player
-    p.target = clamp(p.target + (world.keyMove + world.tilt) * 420 * dt, 20, world.w - 20)
+    p.target = clamp(p.target + (world.keyMove + world.tilt + world.pad * 1.35) * 420 * dt, 20, world.w - 20)
     p.x += (p.target - p.x) * Math.min(1, dt * 9)
     p.wob += dt * 2.2
     p.cool = Math.max(0, p.cool - dt)
@@ -546,6 +564,7 @@ function stepSave(world: World, dt: number, playing: boolean, round: number) {
   }
 
   world.keyCool = Math.max(0, world.keyCool - dt)
+  world.aim.pulse = Math.max(0, world.aim.pulse - dt * 3)
 
   if (playing) {
     world.t += dt
@@ -590,6 +609,7 @@ function stepSave(world: World, dt: number, playing: boolean, round: number) {
           wk.exploded = true
           wk.respawn = 2.4
           world.hits += 1
+          shake(world, 0.9, 0.5, 240)
           burst(world, wk.x, world.ground - 18 * s, 26, '#ffffff', 220 * (s / 1.4))
           sfx.hit()
           gone = true
@@ -652,6 +672,7 @@ function catchAt(world: World, x: number, y: number, radius: number) {
   pop(world, c.x, c.y, '+1')
   burst(world, c.x, c.y, 8, c.color, 120)
   sfx.catchCode()
+  shake(world, 0, 0.35, 50)
   return true
 }
 
@@ -875,6 +896,7 @@ function draw(ctx: CanvasRenderingContext2D, world: World, dpr: number, playing:
     const accent = world.bombs > 0 ? '#ef4444' : world.rafaga > 0 ? '#38bdf8' : '#fbbf24'
     drawPlane(ctx, p.x, p.y + Math.sin(p.wob) * 2, p.target >= p.x ? 1 : -1, s, true, accent)
   }
+  if (world.mode === 'salvar' && playing && world.aim.on) drawAim(ctx, world)
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   for (const c of world.codes) {
@@ -929,6 +951,43 @@ function draw(ctx: CanvasRenderingContext2D, world: World, dpr: number, playing:
     ctx.fillText(b.sub, w / 2, h * 0.3 + Math.min(34, 20 * s))
     ctx.globalAlpha = 1
   }
+}
+
+/** Mira del mando: un aro que late, con cuatro marcas, y un destello al atrapar. */
+function drawAim(ctx: CanvasRenderingContext2D, world: World) {
+  const { s } = world
+  const a = world.aim
+  const r = AIM_RADIUS * (s / 1.4)
+  const near = world.codes.some((c) => Math.hypot(c.x - a.x, c.y - a.y) < r)
+  const k = a.pulse
+  ctx.save()
+  ctx.translate(a.x, a.y)
+  ctx.strokeStyle = near ? '#34d399' : 'rgba(255,255,255,0.85)'
+  ctx.shadowColor = near ? '#34d399' : '#ffffff'
+  ctx.shadowBlur = near ? 14 : 6
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.arc(0, 0, r * (1 + k * 0.35), 0, Math.PI * 2)
+  ctx.stroke()
+  for (let i = 0; i < 4; i++) {
+    const t = (i * Math.PI) / 2 + world.t * 0.8
+    ctx.beginPath()
+    ctx.moveTo(Math.cos(t) * (r + 4), Math.sin(t) * (r + 4))
+    ctx.lineTo(Math.cos(t) * (r + 11), Math.sin(t) * (r + 11))
+    ctx.stroke()
+  }
+  ctx.fillStyle = ctx.strokeStyle
+  ctx.beginPath()
+  ctx.arc(0, 0, 2.2, 0, Math.PI * 2)
+  ctx.fill()
+  if (k > 0) {
+    ctx.globalAlpha = k
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.arc(0, 0, r * (1.9 - k * 0.9), 0, Math.PI * 2)
+    ctx.stroke()
+  }
+  ctx.restore()
 }
 
 /** Tarjeta para compartir el resultado (1080 × 1350), dibujada en el navegador. */
@@ -1064,6 +1123,8 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
   const [sound, setSoundState] = useState(true)
   const [shared, setShared] = useState('')
   const [tilt, setTilt] = useState<'off' | 'on' | 'denied'>('off')
+  const [pad, setPad] = useState<PadInfo | null>(null)
+  const actionsRef = useRef({ start: (_m: GameMode) => {}, togglePause: () => {} })
 
   const setPhase = (p: Phase) => {
     phaseRef.current = p
@@ -1145,6 +1206,7 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
       setPhase('over')
       track('game_over', { mode: world.mode, score: world.score, compact })
       sfx.end()
+      shake(world, 0.5, 0.7, 420)
       world.planes = []
       world.codes = []
       world.balloons = []
@@ -1220,6 +1282,136 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
     }
   }, [compact])
 
+  // Mando (PS4, PS5, Xbox…) con la Gamepad API del navegador. El navegador solo lo muestra a la web
+  // después de pulsar un botón con la página abierta.
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('getGamepads' in navigator)) return
+    const wrap = wrapRef.current
+    let raf = 0
+    let last = 0
+    let visible = true
+    let prev: boolean[] = []
+    let sel = 0
+    let navHeld = 0
+    let navNext = 0
+    let lastPhase: Phase = phaseRef.current
+
+    const first = () => Array.from(navigator.getGamepads()).find((g): g is Gamepad => !!g && g.connected) ?? null
+    const announce = (g: Gamepad) => {
+      const info = describePad(g)
+      setPad(info)
+      const world = worldRef.current
+      if (world && phaseRef.current === 'playing') {
+        world.banner = { title: 'Mando conectado', sub: world.mode === 'cazar' ? 'Joystick para volar, ✕ o R2 para soltar código' : 'Joystick para apuntar, ✕ o R2 para atrapar', life: 2.6 }
+      }
+      try {
+        g.vibrationActuator?.playEffect('dual-rumble', { startDelay: 0, duration: 160, weakMagnitude: 0.6, strongMagnitude: 0.3 })?.catch(() => {})
+      } catch {
+        // Sin vibración en este navegador.
+      }
+      loop()
+    }
+    const onConnect = (e: GamepadEvent) => announce(e.gamepad)
+    const onDisconnect = () => {
+      const g = first()
+      setPad(g ? describePad(g) : null)
+      if (!g && phaseRef.current === 'playing') actionsRef.current.togglePause()
+      wrap?.querySelectorAll('.is-pad').forEach((b) => b.classList.remove('is-pad'))
+    }
+
+    const tick = (now: number) => {
+      raf = 0
+      const g = first()
+      if (!g) return
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
+      last = now
+      const btn = g.buttons.map((b) => b.pressed || b.value > 0.5)
+      const down = (i: number) => !!btn[i] && !prev[i]
+      const held = (i: number) => !!btn[i]
+      const dz = (v: number) => (Math.abs(v) < 0.14 ? 0 : (v - Math.sign(v) * 0.14) / 0.86)
+      let lx = dz(g.axes[0] ?? 0)
+      let ly = dz(g.axes[1] ?? 0)
+      if (held(14)) lx = -1
+      if (held(15)) lx = 1
+      if (held(12)) ly = -1
+      if (held(13)) ly = 1
+      const world = worldRef.current
+      const phase = phaseRef.current
+      if (phase !== lastPhase) {
+        sel = 0
+        lastPhase = phase
+      }
+
+      if (visible && world) {
+        if (phase === 'playing') {
+          if (down(9) || down(8)) actionsRef.current.togglePause()
+          const fire = held(0) || held(7) || held(5)
+          if (world.mode === 'cazar') {
+            // Curva suave: precisión con poco recorrido, velocidad a fondo
+            world.pad = Math.sign(lx) * Math.pow(Math.abs(lx), 1.6)
+            if (fire) drop(world)
+          } else {
+            const a = world.aim
+            if (lx || ly || !a.on) a.on = true
+            const speed = Math.max(world.w, world.h) * 0.95
+            a.x = clamp(a.x + Math.sign(lx) * Math.pow(Math.abs(lx), 1.5) * speed * dt, 10, world.w - 10)
+            a.y = clamp(a.y + Math.sign(ly) * Math.pow(Math.abs(ly), 1.5) * speed * dt, 10, world.ground - 6)
+            if (down(0) || down(7) || down(5)) {
+              a.pulse = 1
+              if (!catchAt(world, a.x, a.y, AIM_RADIUS * (world.s / 1.4))) sfx.miss()
+            }
+          }
+        } else {
+          world.pad = 0
+          // Menús: el joystick o la cruceta eligen, ✕ confirma, Options sigue
+          const buttons: HTMLButtonElement[] = wrap ? Array.from(wrap.querySelectorAll<HTMLButtonElement>('.game__overlay button')) : []
+          const dir = lx > 0.5 || ly > 0.5 ? 1 : lx < -0.5 || ly < -0.5 ? -1 : 0
+          if (dir === 0) navHeld = 0
+          else if (navHeld !== dir || now > navNext) {
+            navNext = now + (navHeld === dir ? 140 : 380)
+            navHeld = dir
+            if (buttons.length) sel = (sel + dir + buttons.length) % buttons.length
+          }
+          sel = Math.min(sel, Math.max(0, buttons.length - 1))
+          buttons.forEach((b, i) => b.classList.toggle('is-pad', i === sel))
+          if (down(0) && buttons[sel]) buttons[sel].click()
+          else if (phase === 'paused' && down(9)) actionsRef.current.togglePause()
+        }
+        if (world.rumble) {
+          const [strong, weak, ms] = world.rumble
+          world.rumble = null
+          try {
+            g.vibrationActuator?.playEffect('dual-rumble', { startDelay: 0, duration: ms, weakMagnitude: weak, strongMagnitude: strong })?.catch(() => {})
+          } catch {
+            // Sin vibración en este navegador.
+          }
+        }
+      }
+      prev = btn
+      loop()
+    }
+    const loop = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+
+    const io = wrap
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting
+        })
+      : null
+    if (wrap) io?.observe(wrap)
+    window.addEventListener('gamepadconnected', onConnect)
+    window.addEventListener('gamepaddisconnected', onDisconnect)
+    const already = first()
+    if (already) announce(already)
+    return () => {
+      cancelAnimationFrame(raf)
+      io?.disconnect()
+      window.removeEventListener('gamepadconnected', onConnect)
+      window.removeEventListener('gamepaddisconnected', onDisconnect)
+    }
+  }, [compact])
+
   const kick = () => kickRef.current()
 
   const start = async (next: GameMode) => {
@@ -1239,6 +1431,7 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
     if (world) {
       const fresh = makeWorld(world.w, world.h, compact, next, world.reduced)
       fresh.tilt = world.tilt
+      fresh.aim.on = !!pad
       worldRef.current = fresh
     }
     setHud({ score: 0, hits: 0, thrown: 0, time: roundOf(next, compact), combo: 0, wave: 1, power: '' })
@@ -1258,6 +1451,8 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
       kick()
     }
   }
+
+  actionsRef.current = { start: (m: GameMode) => void start(m), togglePause }
 
   const toggleSound = () => {
     const next = !sound
@@ -1366,6 +1561,12 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
         {hunting && hud.power && phase === 'playing' && <p className="game__power">{hud.power}</p>}
       </div>
       <div className="game__controls">
+        {pad && (
+          <p className="game__pad" title={pad.name}>
+            <PadIcon />
+            {pad.ps ? 'Mando PlayStation' : 'Mando'}
+          </p>
+        )}
         <button type="button" className="game__chip" aria-pressed={sound} onClick={toggleSound}>
           {sound ? 'Sonido: sí' : 'Sonido: no'}
         </button>
@@ -1407,11 +1608,25 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
                     <span className="game__mode-text">Atrapa el código que tiran los avioncitos.</span>
                   </button>
                 </div>
-                {!compact && (
-                  <p className="game__help">
-                    Toca o haz clic para soltar código. En el móvil, también puedes inclinarlo para moverte. Con teclado:
-                    flechas y espacio.
+                {pad ? (
+                  <p className="game__help game__help--pad">
+                    <span>
+                      <Btn k="stick" /> {'volar o apuntar'}
+                    </span>
+                    <span>
+                      <Btn k="x" /> o <Btn k="r2" /> {'soltar o atrapar'}
+                    </span>
+                    <span>
+                      <Btn k="options" /> pausa
+                    </span>
                   </p>
+                ) : (
+                  !compact && (
+                    <p className="game__help">
+                      Toca o haz clic para soltar código. En el móvil, también puedes inclinarlo para moverte. Con teclado:
+                      flechas y espacio. ¿Tienes un mando de PS4? Conéctalo y pulsa cualquier botón.
+                    </p>
+                  )
                 )}
               </>
             )}
@@ -1494,5 +1709,39 @@ export function MunecosGame({ compact = false }: { compact?: boolean }) {
         <p className="game__note">Sin permiso para el giroscopio: puedes jugar igual, tocando la pantalla.</p>
       )}
     </div>
+  )
+}
+
+type PadInfo = { name: string; ps: boolean }
+
+function describePad(g: Gamepad): PadInfo {
+  const id = g.id.toLowerCase()
+  const ps = /054c|dualshock|dualsense|wireless controller|playstation/.test(id)
+  return { name: g.id.replace(/\s*\(.*\)\s*$/, '') || 'Mando', ps }
+}
+
+function PadIcon() {
+  return (
+    <svg viewBox="0 0 24 16" width="20" height="14" aria-hidden="true" focusable="false">
+      <path
+        d="M6 1h12a5 5 0 0 1 4.8 3.6l1 4.6A3.8 3.8 0 0 1 17.4 12l-1.6-2H8.2l-1.6 2A3.8 3.8 0 0 1 .2 9.2l1-4.6A5 5 0 0 1 6 1Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path d="M6 4.5v3M4.5 6h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="17" cy="5" r="1" fill="currentColor" />
+      <circle cx="19" cy="7" r="1" fill="currentColor" />
+    </svg>
+  )
+}
+
+/** Botones del mando dibujados como en PlayStation. */
+function Btn({ k }: { k: 'x' | 'r2' | 'options' | 'stick' }) {
+  const label = { x: 'Equis', r2: 'R2', options: 'Options', stick: 'Joystick izquierdo' }[k]
+  return (
+    <span className={`pad-btn pad-btn--${k}`} role="img" aria-label={label}>
+      {k === 'x' ? '✕' : k === 'r2' ? 'R2' : k === 'options' ? '≡' : 'L'}
+    </span>
   )
 }
