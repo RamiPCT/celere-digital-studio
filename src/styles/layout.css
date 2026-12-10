@@ -332,7 +332,11 @@
 }
 
 .mobile-bar > * {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.75rem;
+  white-space: normal;
+  text-align: center;
 }
 
 .mobile-bar[data-visible='true'] {
