@@ -733,6 +733,32 @@ section{padding:68px 0}
  .slots{padding:10px;gap:8px}
 }
 .demotag{display:inline-block;margin-left:10px;vertical-align:middle;font:600 11.5px/1 var(--sans,inherit);background:#fdecc8;color:#7a4a12;border:1px solid #eccf96;border-radius:999px;padding:5px 9px}
+/* ===== Nosotros propio ===== */
+.nos2{display:block}
+.n2top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.n2pre{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ddl2);margin-bottom:16px}
+.n2txt p+p{margin-top:16px}
+.n2dia{margin-top:52px;border-top:1px solid var(--linea);padding-top:26px}
+.n2dia h3{font:italic 500 22px Lora,serif;color:var(--ddl2)}
+.n2dia ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.n2dia ol::before{content:"";position:absolute;left:6px;right:6px;top:7px;height:2px;background:repeating-linear-gradient(90deg,var(--kraft) 0 6px,transparent 6px 12px)}
+.n2dia li{position:relative;padding-top:28px}
+.n2dia li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--ddl);box-shadow:0 0 0 4px var(--crema)}
+.n2dia b{display:block;font:500 30px/1 Lora,serif;color:var(--tinta)}
+.n2dia span{display:block;margin-top:8px;font-size:14.5px;color:var(--suave);max-width:20em}
+.n2fotos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:48px}
+.n2fotos figure{margin:0}
+.n2fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.n2fotos figcaption{font-size:13.5px;color:var(--suave);margin-top:8px}
+@media (max-width:820px){
+ .n2top{grid-template-columns:1fr;gap:18px}
+ .n2dia ol{grid-template-columns:1fr;gap:18px}
+ .n2dia ol::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--kraft) 0 6px,transparent 6px 12px)}
+ .n2dia li{padding:0 0 0 34px}
+ .n2fotos{grid-template-columns:1fr 1fr}
+ .n2fotos figure:first-child{grid-column:span 2}
+}
+.n2fotos img{aspect-ratio:auto;height:clamp(170px,19vw,270px)}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1799,6 +1825,48 @@ const _rp2=renderPanel;renderPanel=function(){if(vista!='hoy')return _rp2();cons
   /* orden: lo propio de La Feliz primero */
   const nos=$('#nosotros'),vit=$('#vitrina'),caja=$('#caja');
   if(nos&&vit&&caja&&!nos.dataset.v2){nos.dataset.v2=1;nos.before(vit);nos.before(caja)}
+})();
+
+/* ===== identidad propia 2: Nosotros, sello, textos ===== */
+(()=>{
+  const fx=(sel,i,es,en,va)=>{const el=document.querySelectorAll(sel)[i];if(!el)return;el.dataset.es=es;const f=FIX.find(x=>x[0]==sel&&x[1]==i);if(f){f[2]=en;f[3]=va}else FIX.push([sel,i,en,va]);el.innerHTML=L=='es'?es:(L=='en'?en:va)};
+  /* Nosotros: otra composición y otro texto */
+  const w=$('#nosotros .wrap.nos');
+  if(w){w.className='wrap nos2';
+    w.innerHTML=`<div class="n2top"><div><p class="n2pre"><span class="flag" aria-hidden="true"></span><span class="n2preT"></span></p><h2 class="h2 n2h"></h2></div>
+      <div class="n2txt"><p class="lead n2p"></p><p class="lead n2p"></p></div></div>
+      <div class="n2dia"><h3 class="n2dh"></h3><ol>
+        <li><b>7:30</b><span class="n2s"></span></li><li><b>8:30</b><span class="n2s"></span></li><li><b class="n2b"></b><span class="n2s"></span></li><li><b>20:00</b><span class="n2s"></span></li></ol></div>
+      <div class="n2fotos">
+        <figure><img src="${IMG['interior-vitrina']}" alt="" style="object-position:40% 50%"><figcaption class="n2c"></figcaption></figure>
+        <figure><img src="${IMG['obrador-vitrina']}" alt=""><figcaption class="n2c"></figcaption></figure>
+        <figure><img src="${IMG['medialunas']}" alt=""><figcaption class="n2c"></figcaption></figure></div>`;
+    for(let k=FIX.length-1;k>=0;k--)if(/^\.nos |^\.nos$|^\.datos|^\.firma/.test(FIX[k][0]))FIX.splice(k,1);
+    fx('.n2preT',0,'De Argentina a San Blas','From Argentina to San Blas','De l’Argentina a Sant Blai');
+    fx('.n2h',0,'Receta argentina, <em>vecinos de San Blas</em>','Argentine recipes, <em>San Blas neighbours</em>','Recepta argentina, <em>veïns de Sant Blai</em>');
+    fx('.n2p',0,'La Feliz es una panadería y cafetería argentina en Pintor Gisbert 10. Todo lo que ves en el mostrador sale de nuestro obrador de Carolinas: medialunas, bolas de fraile, cañoncitos, tartas y empanadas.','La Feliz is an Argentine bakery and café at Pintor Gisbert 10. Everything on the counter comes from our own bakery in Carolinas: medialunas, bolas de fraile, cañoncitos, cakes and empanadas.','La Feliz és un forn i cafeteria argentins a Pintor Gisbert 10. Tot el que veus al taulell ix del nostre obrador de Carolines: mitges llunes, boles de frare, canonets, pastissos i empanades.');
+    fx('.n2p',1,'Si sos argentino, ya sabés lo que venís a buscar. Si nunca probaste una factura, preguntanos en el mostrador: te contamos qué es cada una y con qué pedirla.','If you’re Argentine, you know what you came for. If you’ve never tried a factura, ask us at the counter: we’ll tell you what each one is and what to have it with.','Si eres argentí, ja saps què véns a buscar. Si mai has tastat una factura, pregunta’ns al taulell: et contem què és cadascuna i amb què demanar-la.');
+    fx('.n2dh',0,'Un día en La Feliz','A day at La Feliz','Un dia a La Feliz');
+    fx('.n2s',0,'Abre San Blas, de martes a viernes. Sábados y domingos, a las 8:00.','San Blas opens, Tuesday to Friday. Weekends at 8:00.','Obri Sant Blai, de dimarts a divendres. Caps de setmana, a les 8:00.');
+    fx('.n2s',1,'Abre el obrador de Carolinas, también para el público.','The Carolinas bakery opens, also to the public.','Obri l’obrador de Carolines, també al públic.');
+    fx('.n2b',0,'Todo el día','All day','Tot el dia');
+    fx('.n2s',2,'Encargos por la web y por WhatsApp, y pedidos en Glovo.','Orders on the web and WhatsApp, and delivery on Glovo.','Encàrrecs per la web i per WhatsApp, i comandes a Glovo.');
+    fx('.n2s',3,'Cierra San Blas, de martes a viernes.','San Blas closes, Tuesday to Friday.','Tanca Sant Blai, de dimarts a divendres.');
+    fx('.n2c',0,'El mostrador de San Blas','The San Blas counter','El taulell de Sant Blai');
+    fx('.n2c',1,'La vitrina del obrador','The bakery’s display','La vitrina de l’obrador');
+    fx('.n2c',2,'Medialunas de cada mañana','This morning’s medialunas','Mitges llunes de cada matí');
+  }
+  /* sello de la portada */
+  const se=$('.hero .sello');if(se)se.innerHTML='<b>Hecho</b><span>en nuestro<br>obrador</span>';
+  /* portada: primer botón a la vitrina */
+  const c0=document.querySelectorAll('.hero .ctas a')[0];if(c0){c0.setAttribute('href','#vitrina');fx('.hero .ctas a',0,'Ver la vitrina de hoy','See today’s display','Veure la vitrina de hui')}
+  /* carta */
+  fx('#carta h2',0,'Facturas, tartas <em>y café</em>','Pastries, cakes <em>and coffee</em>','Facturas, pastissos <em>i café</em>');
+  /* entrada al local */
+  fx('.etxt p',0,'Pintor Gisbert 10, San Blas. De martes a domingo, desde las 7:30.','Pintor Gisbert 10, San Blas. Tuesday to Sunday, from 7:30.','Pintor Gisbert 10, Sant Blai. De dimarts a diumenge, des de les 7:30.');
+  fx('#ePista',0,'La vitrina está adentro ↓','The display is inside ↓','La vitrina és dins ↓');
+  /* pie */
+  const fs=$('footer .wrap > span');if(fs){fs.dataset.es='Panadería argentina en San Blas · @lafelizalicante · 601 687 991';fs.textContent=fs.dataset.es}
 })();
 
 }
