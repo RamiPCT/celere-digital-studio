@@ -1783,6 +1783,24 @@ const _rp2=renderPanel;renderPanel=function(){if(vista!='hoy')return _rp2();cons
   }}
 })();
 
+/* ===== identidad propia: textos, menú y orden (para no parecerse a otras webs) ===== */
+(()=>{
+  const fx=(sel,i,es,en,va)=>{const el=document.querySelectorAll(sel)[i];if(!el)return;el.dataset.es=es;const f=FIX.find(x=>x[0]==sel&&x[1]==i);if(f){f[2]=en;f[3]=va}else FIX.push([sel,i,en,va]);el.innerHTML=L=='es'?es:(L=='en'?en:va)};
+  fx('#galeria h2',0,'Así es La Feliz <em>por dentro</em>','Inside <em>La Feliz</em>','Així és La Feliz <em>per dins</em>');
+  fx('#galeria .lead',0,'El mostrador de San Blas, el obrador y lo que sale cada mañana.','The San Blas counter, the bakery and what comes out every morning.','El taulell de Sant Blai, l’obrador i el que ix cada matí.');
+  fx('.etxt h2',0,'Vení a <em>probarlas</em>','Come and <em>try them</em>','Vine a <em>tastar-les</em>');
+  /* menú */
+  const nav=$('.bar nav');
+  if(nav&&!nav.dataset.v2){nav.dataset.v2=1;
+    const M=[['#vitrina','Vitrina','Display','Vitrina'],['#carta','Facturas','Pastries','Facturas'],['#tortas','Tortas','Cakes','Pastissos'],['#caja','Encargos','Orders','Encàrrecs'],['#mayor','Obrador','Bakery','Obrador'],['#locales','Dónde estamos','Find us','On som']];
+    nav.innerHTML=M.map(m=>`<a href="${m[0]}">${m[1]}</a>`).join('');
+    M.forEach((m,i)=>{for(let k=FIX.length-1;k>=0;k--)if(FIX[k][0]==`.bar nav a[href="${m[0]}"]`)FIX.splice(k,1);fx(`.bar nav a[href="${m[0]}"]`,0,m[1],m[2],m[3])});
+  }
+  /* orden: lo propio de La Feliz primero */
+  const nos=$('#nosotros'),vit=$('#vitrina'),caja=$('#caja');
+  if(nos&&vit&&caja&&!nos.dataset.v2){nos.dataset.v2=1;nos.before(vit);nos.before(caja)}
+})();
+
 }
 </script>
 </body>
