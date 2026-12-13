@@ -732,6 +732,7 @@ section{padding:68px 0}
  .precaja button{font-size:13px;padding:4px 12px 4px 5px}
  .slots{padding:10px;gap:8px}
 }
+.demotag{display:inline-block;margin-left:10px;vertical-align:middle;font:600 11.5px/1 var(--sans,inherit);background:#fdecc8;color:#7a4a12;border:1px solid #eccf96;border-radius:999px;padding:5px 9px}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1562,7 +1563,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#toEnv')){
     const er=$('#toErr');const ee=errTor();if(ee){er.textContent=tx(ee);return}
     const tel=tor.tel.replace(/[\s.-]/g,'');if(tor.nom.trim().length<2){er.textContent=tx(T2.e.nom);return}if(!/^(\+34)?[6-9]\d{8}$/.test(tel)){er.textContent=tx(T2.e.tel);return}if(!tor.priv){er.textContent=tx(T2.e.priv);return}
-    ST.tortas.push({id:Date.now(),nom:tor.nom.trim(),tel,oc:tor.oc,per:tor.per,biz:tor.biz,rel:tor.rel,cob:tor.cob,txt:tor.txt,fecha:tor.fecha,loc:tor.loc,hora:tor.hora,est:0,al:tor.al});
+    if(!ST.tortas.some(x=>x.nom==tor.nom.trim()&&x.fecha==tor.fecha&&x.txt==tor.txt&&x.per==tor.per&&x.cob==tor.cob))ST.tortas.push({id:Date.now(),nom:tor.nom.trim(),tel,oc:tor.oc,per:tor.per,biz:tor.biz,rel:tor.rel,cob:tor.cob,txt:tor.txt,fecha:tor.fecha,loc:tor.loc,hora:tor.hora,est:0,al:tor.al});
     waPreview(`¡Hola La Feliz! Quiero encargar una torta:\n• Ocasión: ${tor.oc}\n• ${tor.per} personas · bizcochuelo de ${tor.biz.toLowerCase()}\n• Relleno: ${tor.rel} · Cobertura: ${tor.cob}\n• Texto: "${tor.txt}"${tor.al?'\n• A tener en cuenta: '+tor.al:''}${tor.foto?'\n• Tengo una foto de referencia: os la mando ahora':''}\nRetiro: ${new Date(tor.fecha+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}, ${tor.hora} en ${tor.loc=='Obrador'?'el obrador (Garbinet 60)':'San Blas'}\nA nombre de: ${tor.nom.trim()} · ${tel}\n¿Me confirmáis precio y diseño?`)}
 });
 document.addEventListener('input',e=>{const t=e.target;
@@ -1752,6 +1753,34 @@ aplicarIdioma();
     const L2=$('#cajaLis');if(!L2)return;const g={};caja.forEach(id=>g[id]=(g[id]||0)+1);const ks=Object.keys(g);
     L2.innerHTML=ks.length?ks.map(id=>{const p=PROD.find(x=>x.id==id);return `<div><span>${g[id]} × ${esc(p.nom)}</span><i></i><b>${eur(p.pr*g[id])}</b></div>`}).join(''):`<p>${tx({es:'Tu caja está vacía. Tocá una factura o elegí una docena armada.',en:'Your box is empty. Tap a pastry or pick a ready-made box.',va:'La teua caixa està buida. Toca una pasta o tria una dotzena feta.'})}</p>`};
   try{pintarCaja()}catch(e){}
+})();
+
+const _rp2=renderPanel;renderPanel=function(){if(vista!='hoy')return _rp2();const all=DEMO.enc.splice(0);DEMO.enc.push(...all.filter(x=>!x.fut));try{_rp2()}finally{DEMO.enc.splice(0);DEMO.enc.push(...all)}};
+/* ===== pedidos web → panel, validaciones y datos de ejemplo coherentes con la hora ===== */
+(()=>{
+  const ahora=()=>{try{return madrid().m}catch(e){const d=new Date();return d.getHours()*60+d.getMinutes()}};
+  try{const m=ahora(),b=Math.min(Math.max(m,8*60+30),19*60),r=x=>hh(Math.round(x/5)*5);
+    const off={'Ana':-150,'Oficina Gran Vía':-35,'Javi':20,'Martín':55,'Lucía M.':95,'Carla R.':170,'Peña Independiente':260};
+    DEMO.enc.forEach(e=>{if(off[e.c]!=null)e.h=r(Math.min(b+off[e.c],22*60))});
+    const fin=m>20*60;[[-200,0],[-185,1],[-90,2]].forEach(([o,i])=>{const q=DEMO.reg[i];if(!q)return;const ent=b+o;q.in=r(ent);q.out=fin?r(ent+390):null});
+  }catch(e){}
+  const wp0=waPreview;let nota='';waPreview=function(t){wp0(t);if(/Quiero encargar una torta/.test(t)&&!nota)nota='Así le llega al local por WhatsApp para que confirmen precio y diseño. <b>En esta demo no se envía nada</b>, pero el encargo ya aparece en el panel del equipo, en <b>Tortas</b>.';if(nota){const f=document.querySelector('.wa footer');if(f)f.innerHTML=nota}nota=''};
+  try{const di=$('#eDia');const d=new Date(di.value+'T12:00');if(d.getDay()==1){d.setDate(d.getDate()+1);di.value=d.toISOString().slice(0,10)}}catch(e){}
+  const btn=$('#eEnviar');if(btn){const o=btn.onclick;btn.onclick=ev=>{
+    const err=t=>$('#eErr').textContent=t,dia=$('#eDia').value,hora=$('#eHora').value;
+    if(!dia){err('Elegí el día de retiro.');return}
+    const d=new Date(dia+'T12:00'),hoyIso=new Date().toISOString().slice(0,10);
+    if(dia<hoyIso){err('Ese día ya pasó. Elegí otro.');return}
+    if(d.getDay()==1){err('Los lunes San Blas está cerrado. Elegí otro día.');return}
+    if(dia==hoyIso){const [H,M]=hora.split(':').map(Number);if(H*60+M<ahora()+60){err('Para hoy, elegí una hora con al menos 1 hora de margen.');return}}
+    const nom=$('#eNom').value.trim();const cnt=caja.length,ex=Object.entries(extra).filter(([,n])=>n);
+    const resumen=[cnt?`Caja de ${cnt} factura${cnt>1?'s':''}`:'',...ex.map(([id,n])=>`${n} × ${PROD.find(x=>x.id==id).nom}`)].filter(Boolean).join(' + ');
+    nota='Así le llega al local por WhatsApp para confirmarlo. <b>En esta demo no se envía nada</b>, pero el encargo ya aparece en el panel del equipo, en <b>Encargos</b>, como nuevo.';
+    o.call(btn,ev);
+    if($('#eErr').textContent){nota='';return}
+    const c=nom+' (web)',fe=d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric'});
+    if(!DEMO.enc.some(x=>x.c==c&&x.h==hora&&x.p.startsWith(resumen))){const it={c,p:resumen+(dia==hoyIso?'':' · '+fe),h:hora,e:0,l:'sb',fut:dia!=hoyIso};const k=DEMO.enc.findIndex(x=>x.fut);if(it.fut||k<0)DEMO.enc.push(it);else DEMO.enc.splice(k,0,it)}
+  }}
 })();
 
 }
