@@ -57,6 +57,7 @@ export const cases: ClientCase[] = [
     name: 'Natalia Maldonado',
     sector: 'Dermatocosmiatría y peluquería',
     place: 'San Antonio de Padua, Buenos Aires',
+    status: 'También atiende online: tratamientos a distancia para clientas de España',
     intro:
       'Una especialista en piel y cabello que quería que sus clientas reservaran solas, a cualquier hora, sin perder el trato personal de su consulta.',
     start:
