@@ -4,7 +4,7 @@ import { site, whatsappLink } from '../site'
 import { track } from '../lib/track'
 
 const NAV = [
-  { href: '/#trabajo', label: 'Trabajo' },
+  { href: '/#clientes', label: 'Trabajo' },
   { href: '/#servicios', label: 'Servicios' },
   { href: '/#marketing', label: 'Marketing' },
   { href: '/#proceso', label: 'Proceso' },
